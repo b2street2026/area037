@@ -10,26 +10,18 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
     <style>
         :root { 
-            --bg-site: #f4f4f4;
+            --bg-site: #f4f4f6;
             --bg-card: #ffffff;
             --text-main: #111111; 
             --text-muted: #666666;
             --primary: #000000; 
             --accent: #00e676;
             --accent-hover: #00c853;
-            --border-color: #e5e5e5;
+            --border-color: #e2e2e5;
             --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
-
-        body.dark-mode { 
-            --bg-site: #0b0b0c;
-            --bg-card: #141416;
-            --text-main: #ffffff; 
-            --text-muted: #aaaaaa;
-            --border-color: #222224;
-        }
         
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; border-radius: 0 !important; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
         html { scroll-behavior: smooth; }
         body { background: var(--bg-site); color: var(--text-main); overflow-x: hidden; min-height: 100vh; }
         
@@ -39,28 +31,29 @@
             display: flex; align-items: center; justify-content: center;
             transition: opacity 0.5s ease, visibility 0.5s;
         }
-        #splashScreen img { width: 180px; animation: pulse 1.5s infinite ease-in-out; }
-        @keyframes pulse {
-            0% { transform: scale(0.96); opacity: 0.8; }
-            50% { transform: scale(1.04); opacity: 1; }
-            100% { transform: scale(0.96); opacity: 0.8; }
-        }
+        #splashScreen img { width: 180px; }
 
-        /* Top Announcement Bar */
-        .top-promo-bar {
-            background-color: var(--accent);
-            color: #000000;
-            text-align: center;
-            padding: 10px 5%;
-            font-size: 0.75rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
+        /* Top Benefícios Bar */
+        .top-benefits-bar {
+            background-color: #000000;
+            color: #ffffff;
+            display: flex;
+            justify-content: space-around;
+            padding: 9px 5%;
+            font-size: 0.72rem;
+            font-weight: 700;
             text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
+        .top-benefits-bar span { display: flex; align-items: center; gap: 6px; }
+        .top-benefits-bar i { color: var(--accent); }
+        @media(max-width: 768px) { .top-benefits-bar { display: none; } }
 
+        /* Header */
         header { 
             position: sticky; top: 0; width: 100%; height: 80px; 
-            background: var(--bg-card); 
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(10px);
             display: flex; align-items: center; 
             justify-content: space-between; padding: 0 4%; z-index: 1000; 
             border-bottom: 1px solid var(--border-color); 
@@ -69,910 +62,221 @@
 
         .header-left, .header-right { display: flex; align-items: center; gap: 18px; }
 
-        .icon-btn { font-size: 1.25rem; cursor: pointer; color: var(--text-main); transition: var(--transition); text-decoration: none; display: inline-flex; align-items: center; position: relative; }
-        .icon-btn:hover { color: var(--accent); transform: translateY(-2px); }
-
-        /* Barra de Pesquisa Fixa (Arredondada) */
-        .search-section {
-            background: var(--bg-card);
-            padding: 12px 4% 8px;
-            border-bottom: 1px solid var(--border-color);
+        .nav-links { display: none; gap: 25px; list-style: none; }
+        .nav-links a {
+            color: var(--text-main); text-decoration: none; font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; transition: var(--transition); cursor: pointer;
         }
-        .search-wrapper {
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+        @media(min-width: 992px) { .nav-links { display: flex; align-items: center; } }
+
+        .header-search {
+            display: flex; align-items: center; background: #f0f0f4; border: 1px solid var(--border-color); padding: 8px 15px; border-radius: 20px; width: 240px;
+        }
+        .header-search input { background: transparent; border: none; color: #111; font-size: 0.8rem; outline: none; width: 100%; }
+        .header-search input::placeholder { color: #888; }
+        .header-search i { color: #888; font-size: 0.85rem; }
+
+        .icon-btn { font-size: 1.15rem; cursor: pointer; color: var(--text-main); transition: var(--transition); text-decoration: none; display: inline-flex; align-items: center; position: relative; }
+        .icon-btn:hover { color: var(--accent); }
+
+        /* HERO BANNER DE PONTA A PONTA (BANNER037.JPG) */
+        .hero-banner-container {
+            width: 100%;
+            margin: 0 0 25px 0;
+            padding: 0;
+        }
+        .hero-banner-box {
             position: relative;
             width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .search-wrapper input {
-            width: 100%;
-            padding: 12px 45px 12px 20px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            background: rgba(0, 0, 0, 0.65);
-            color: #ffffff;
-            font-size: 0.9rem;
-            outline: none;
-            font-weight: 500;
-            border-radius: 25px !important;
-            transition: var(--transition);
-        }
-        .search-wrapper input::placeholder {
-            color: rgba(255, 255, 255, 0.7);
-        }
-        .search-wrapper i {
-            position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
-            font-size: 1.1rem; color: #ffffff; pointer-events: none;
-        }
-
-        /* SELEÇÃO DE MODELOS */
-        .models-bar-container {
-            background: var(--bg-card);
-            padding: 12px 4%;
-            border-bottom: 1px solid var(--border-color);
-            overflow-x: auto;
-            white-space: nowrap;
-            scrollbar-width: none;
-        }
-        .models-bar-container::-webkit-scrollbar { display: none; }
-        
-        .models-wrapper {
-            display: inline-flex;
-            gap: 10px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .model-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
-            background: var(--bg-site);
-            border: 1px solid var(--border-color);
-            font-size: 0.78rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            color: var(--text-main);
-            cursor: pointer;
-            transition: var(--transition);
-            user-select: none;
-        }
-        .model-chip:hover, .model-chip.active {
-            background: var(--primary);
-            color: #ffffff;
-            border-color: var(--primary);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        }
-        .model-chip i { font-size: 0.85rem; color: var(--accent); }
-
-        /* Floating WhatsApp Button (Redondo) */
-        .wa-float { 
-            position: fixed; bottom: 25px; left: 25px; background: #25d366; color: white; width: 55px; height: 55px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; z-index: 999; text-decoration: none; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); transition: var(--transition); 
-            border-radius: 50% !important;
-            animation: pulseWa 2s infinite;
-        }
-        @keyframes pulseWa {
-            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
-            70% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-        }
-        .wa-float:hover { transform: scale(1.1) rotate(8deg); }
-
-        /* Hero Container Responsivo */
-        .london-hero { 
-            width: 100%; 
-            background: #000; 
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .hero-img-bg { 
-            width: 100%;
-            height: 100%;
-            display: block;
-            object-fit: fill;
-        }
-
-        .hero-img-desktop { 
-            display: block; 
-            width: 100%;
-            max-width: 100%;
-            max-height: 550px;
-            object-fit:fill;
-            height: auto;
-            margin: 0 auto;
-        }
-
-        .hero-img-mobile { 
-            display: none; 
-        }
-
-        @media(max-width: 768px) {
-            .hero-img-desktop { 
-                display: none !important; 
-            }
-            
-            .hero-img-mobile { 
-                display: block !important; 
-                width: 100% !important;
-                height: auto !important;
-            }
-        }
-
-        /* CARROSSEL DE BANNERS COM IMAGEM E BOTÃO "CONFIRA JÁ" */
-        .carousel-container { 
-            width: 92%; 
-            max-width: 1200px; 
-            margin: 30px auto 10px; 
-            overflow: hidden; 
-            background: #000000; 
-            border: 1px solid var(--border-color); 
-            position: relative;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-        }
-        .carousel-track { 
-            display: flex; 
-            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); 
-        }
-        .banner-item {
-            min-width: 100%;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            overflow: hidden;
-        }
-        .banner-item img {
-            width: 100%;
-            height: 100%;
-            max-height: 480px;
-            object-fit: fill;
-            display: block;
-        }
-        
-        .banner-action-btn {
-            position: absolute;
-            bottom: 25px;
-            right: 25px;
-            background: #000000;
-            color: #ffffff;
-            border: 2px solid var(--accent);
-            padding: 12px 24px;
-            font-weight: 900;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.6);
-            transition: var(--transition);
-            z-index: 5;
-        }
-        .banner-action-btn i {
-            color: var(--accent);
-            transition: transform 0.3s ease;
-        }
-        .banner-item:hover .banner-action-btn {
-            background: var(--accent);
-            color: #000000;
-            transform: scale(1.05);
-        }
-        .banner-item:hover .banner-action-btn i {
-            color: #000000;
-            transform: translateX(4px);
-        }
-
-        .carousel-dots {
-            position: absolute;
-            bottom: 12px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 8px;
-            z-index: 6;
-        }
-        .dot {
-            width: 8px;
-            height: 8px;
-            background: rgba(255,255,255,0.4);
-            transition: var(--transition);
-            cursor: pointer;
-        }
-        .dot.active {
-            width: 24px;
-            background: var(--accent);
-        }
-
-        /* BANNERS ESPECÍFICOS DE SEÇÃO */
-        .section-banner-container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 35px auto 10px;
-            padding: 0 4%;
-        }
-        .section-banner-card {
-            position: relative;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
             background: #000;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-            cursor: pointer;
-        }
-        .section-banner-card img {
-            width: 100%;
-            height: 100%;
-            max-height: 420px;
-            object-fit: fill;
-            display: block;
-        }
-
-        @media(max-width: 768px) {
-            .carousel-container { width: 95%; margin: 20px auto 10px; }
-            .banner-item img, .section-banner-card img {
-                object-fit: cover;
-                min-height: 180px;
-            }
-            .banner-action-btn {
-                bottom: 15px;
-                right: 15px;
-                padding: 8px 16px;
-                font-size: 0.7rem;
-            }
-            .carousel-dots { bottom: 8px; }
-        }
-
-        /* Vitrine e Seções */
-        .brand-title { 
-            font-size: 1.4rem; 
-            font-weight: 900; 
-            text-transform: uppercase; 
-            margin: 25px 4% 12px; 
-            letter-spacing: 0.5px;
+            overflow: hidden;
             display: flex;
             align-items: center;
-            gap: 12px;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.6s ease;
         }
-        .brand-title.scroll-reveal {
-            opacity: 1;
-            transform: translateY(0);
+        .hero-banner-box img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1600 / 533;
+            object-fit: cover;
+            display: block;
         }
-        .brand-title::before {
-            content: '';
-            display: inline-block;
-            width: 5px;
-            height: 22px;
-            background: var(--accent);
+        @media(max-width: 768px) {
+            .hero-banner-box img {
+                height: 180px;
+                aspect-ratio: auto;
+            }
         }
-        
-        /* GRID DE PRODUTOS AJUSTADO COM ESPAÇO REDUZIDO */
+
+        /* Vantagens Bar */
+        .features-bar {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border-color); max-width: 1200px; margin: 20px auto 0; background-color: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+        @media(min-width: 768px) { .features-bar { grid-template-columns: repeat(4, 1fr); } }
+        .feature-item { background: var(--bg-card); padding: 18px 20px; display: flex; align-items: center; gap: 15px; }
+        .feature-item i { font-size: 1.5rem; color: var(--accent); }
+        .feature-item h5 { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #111; line-height: 1.2; }
+        .feature-item p { font-size: 0.65rem; color: var(--text-muted); margin-top: 2px; }
+
+        /* Categorias Visuais */
+        .categories-section { max-width: 1200px; margin: 35px auto 10px; padding: 0 4%; }
+        .categories-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 15px; }
+        @media(min-width: 768px) { .categories-grid { grid-template-columns: repeat(5, 1fr); } }
+        .category-card {
+            position: relative; height: 110px; background: #ffffff; border: 1px solid var(--border-color); overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+        .category-card img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); opacity: 0.9; }
+        .category-card:hover img { transform: scale(1.08); opacity: 1; }
+        .category-card:hover { border-color: var(--accent); }
+        .category-card span {
+            position: absolute; bottom: 8px; left: 10px; font-weight: 900; font-size: 0.8rem; text-transform: uppercase; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.9); letter-spacing: 0.5px; background: rgba(0,0,0,0.5); padding: 2px 8px; border-radius: 6px;
+        }
+
+        /* Títulos de Seção de Modelos */
+        .model-section-container { max-width: 1200px; margin: 40px auto 15px; padding: 0 4%; }
+        .model-header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; gap: 10px; }
+        .model-title { 
+            font-size: 1.25rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 12px; color: var(--text-main);
+        }
+        .model-title::before { content: ''; display: inline-block; width: 4px; height: 20px; background: var(--accent); border-radius: 2px; flex-shrink: 0; }
+        .see-all-link { font-size: 0.8rem; font-weight: 800; color: var(--text-muted); text-decoration: none; text-transform: uppercase; display: inline-flex; align-items: center; gap: 6px; transition: var(--transition); cursor: pointer; white-space: nowrap; }
+        .see-all-link:hover { color: var(--accent); }
+
+        /* Carrossel Horizontal por Modelo */
+        .model-carousel-wrapper { position: relative; width: 100%; }
+        .model-carousel-track {
+            display: flex; gap: 15px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; padding: 5px 2px 15px; scrollbar-width: none;
+        }
+        .model-carousel-track::-webkit-scrollbar { display: none; }
+
+        .model-slide-item {
+            flex: 0 0 46%; scroll-snap-align: start; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: var(--transition); box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+        @media(min-width: 768px) { .model-slide-item { flex: 0 0 calc(25% - 12px); } }
+        .model-slide-item:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+
+        /* Grid Padrão (quando clica em Ver Mais) */
         .grid { 
-            display: grid; 
-            grid-template-columns: repeat(2, 1fr); 
-            gap: 6px; 
-            padding: 0 4% 20px; 
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; max-width: 1200px; margin: 0 auto; padding: 0 4% 20px; 
         }
-        @media(min-width: 768px) { 
-            .grid { 
-                grid-template-columns: repeat(4, 1fr); 
-                gap: 10px; 
-            } 
-        }
+        @media(min-width: 768px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
         
-        /* Card de Produto */
         .p-card { 
-            background: var(--bg-card); 
-            border: 1px solid var(--border-color); 
-            overflow: hidden; 
-            display: flex; 
-            flex-direction: column; 
-            justify-content: space-between; 
-            position: relative; 
-            cursor: pointer; 
-            opacity: 0;
-            transform: translateY(25px) scale(0.98);
-            transition: opacity 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-            will-change: opacity, transform;
+            background: var(--bg-card); border: 1px solid var(--border-color); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; position: relative; cursor: pointer; transition: var(--transition); border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.03);
         }
-
-        .p-card.scroll-reveal {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-
-        .p-card:hover { 
-            border-color: var(--accent); 
-            transform: translateY(-4px); 
-            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
-        }
+        .p-card:hover { border-color: var(--accent); transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
         
         .p-card-img-box { 
-            width: 100%; 
-            aspect-ratio: 1/1; 
-            background: #ffffff; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            overflow: hidden;
-            border-bottom: 1px solid var(--border-color); 
-            position: relative;
+            width: 100%; aspect-ratio: 1/1; background: #ffffff; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--border-color); border-top-left-radius: 16px; border-top-right-radius: 16px;
         }
-        .p-card-img-box img { 
-            width: 100%; 
-            height: 100%; 
-            object-fit: cover; 
-            display: block;
-            transition: transform 0.5s ease;
-        }
+        .p-card-img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .p-card:hover .p-card-img-box img { transform: scale(1.06); }
 
-        /* TAGS */
+        /* Tags Arredondadas */
         .product-tag {
-            position: absolute;
-            top: 8px;
-            left: 8px;
-            padding: 4px 8px;
-            font-size: 0.6rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            z-index: 5;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+            position: absolute; top: 10px; left: 10px; padding: 4px 10px; font-size: 0.6rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; z-index: 5; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
         }
-        .tag-mais_vendido, .tag-mais_pedido { 
-            background: #00e676 !important; 
-            color: #000000 !important; 
-        }
-        .tag-esgotado { 
-            background: #d32f2f !important; 
-            color: #ffffff !important; 
-        }
-        .tag-novidade { 
-            background: #29b6f6 !important; 
-            color: #ffffff !important; 
-        }
+        .tag-mais_vendido, .tag-mais_pedido { background: #00e676 !important; color: #000000 !important; }
+        .tag-esgotado { background: #d32f2f !important; color: #ffffff !important; }
+        .tag-novidade { background: #29b6f6 !important; color: #ffffff !important; }
 
-        /* Sidebars Laterais e Topo */
+        /* Botão Card */
+        .btn-card-action {
+            width: calc(100% - 20px); margin: 0 10px 12px; background: #111; color: #fff; border: none; padding: 10px; font-weight: 800; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: var(--transition); border-radius: 10px;
+        }
+        .btn-card-action:hover { background: var(--accent); color: #000; }
+
+        /* Banners específicos de seções */
+        .section-banner-container { max-width: 1200px; margin: 25px auto; padding: 0 4%; }
+        .section-banner-card { position: relative; overflow: hidden; border: 1px solid var(--border-color); background: #000; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.05); cursor: pointer; }
+        .section-banner-card img { width: 100%; height: 100%; max-height: 350px; object-fit: cover; display: block; }
+
+        /* Sidebars Laterais Arredondadas */
         .sidebar { 
-            position: fixed; 
-            z-index: 5000; 
-            transition: var(--transition); 
-            background: var(--bg-card); 
-            box-shadow: 0 0 40px rgba(0,0,0,0.25); 
-            display: flex; 
-            flex-direction: column; 
-            justify-content: space-between; 
+            position: fixed; top: 0; right: -360px; width: 340px; height: 100%; 
+            background: var(--bg-card); z-index: 5000; box-shadow: -10px 0 40px rgba(0,0,0,0.15); 
+            transition: var(--transition); padding: 30px; display: flex; flex-direction: column; justify-content: space-between;
+            border-left: 1px solid var(--border-color); border-top-left-radius: 24px; border-bottom-left-radius: 24px;
         }
-
-        /* MENU LATERAL ABRINDO DE CIMA PARA BAIXO */
+        .sidebar.active { right: 0; }
+        
         #filterSide { 
-            top: -100%; 
-            left: 0; 
-            width: 100%; 
-            height: auto; 
-            max-height: 85vh; 
-            overflow-y: auto; 
-            padding: 30px; 
-            border-bottom: 2px solid var(--border-color); 
-        } 
-        #filterSide.active { 
-            top: 0; 
+            top: 0; left: -100%; right: auto; width: 100%; max-width: 340px; height: 100%; 
+            border-left: none; border-right: 1px solid var(--border-color);
+            border-radius: 0 24px 24px 0; overflow-y: auto; justify-content: flex-start;
         }
+        #filterSide.active { left: 0 !important; }
 
-        /* CARRINHO CONTINUA DA DIREITA PARA A ESQUERDA */
-        #cartSide { 
-            top: 0; 
-            right: -340px; 
-            width: 320px; 
-            height: 100%; 
-            border-left: 1px solid var(--border-color); 
-            padding: 30px; 
-        } 
-        #cartSide.active { 
-            right: 0; 
-        }
-
-        /* Overlay */
-        .sidebar-overlay {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 4999; opacity: 0; visibility: hidden; transition: var(--transition);
-        }
+        .sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(3px); z-index: 4999; opacity: 0; visibility: hidden; transition: var(--transition); }
         .sidebar-overlay.active { opacity: 1; visibility: visible; }
 
-        /* PÁGINA DO PRODUTO */
+        /* Estilos do Menu Lateral Expansível */
+        .brand-menu-item { border-bottom: 1px solid var(--border-color); padding: 12px 0; }
+        .brand-menu-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 800; text-transform: uppercase; font-size: 0.9rem; }
+        .brand-menu-header i { transition: transform 0.3s ease; color: var(--text-muted); }
+        .brand-menu-header.active i { transform: rotate(180deg); color: var(--accent); }
+        .model-submenu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding-left: 15px; display: flex; flex-direction: column; gap: 8px; }
+        .brand-menu-item.active .model-submenu { max-height: 600px; padding-top: 10px; }
+        .model-submenu span { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); cursor: pointer; text-transform: uppercase; transition: var(--transition); }
+        .model-submenu span:hover { color: var(--accent); }
+
+        /* PÁGINA DO PRODUTO (INDIVIDUAL) */
         #productPage { 
-            position: fixed; 
-            inset: 0; 
-            background: var(--bg-site); 
-            z-index: 2000; 
-            display: none; 
-            overflow-y: auto; 
-            padding: 20px 0 0;
-            -webkit-overflow-scrolling: touch;
+            position: fixed; inset: 0; background: var(--bg-site); z-index: 2000; display: none; overflow-y: auto; padding: 25px 0; -webkit-overflow-scrolling: touch;
         }
-
-        .product-page-container {
-            width: 100%;
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 4%;
-        }
-
+        .product-page-container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 4%; }
         .product-page-content { 
-            background: var(--bg-card); 
-            width: 100%; 
-            margin: 15px auto 0; 
-            display: grid; 
-            grid-template-columns: 1fr; 
-            border: 1px solid var(--border-color);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            overflow: hidden;
+            background: var(--bg-card); width: 100%; margin: 15px auto 0; display: grid; grid-template-columns: 1fr; border: 1px solid var(--border-color); border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.06); overflow: hidden;
         }
-        @media(min-width: 768px) { 
-            .product-page-content { grid-template-columns: 1.1fr 0.9fr; } 
-        }
+        @media(min-width: 768px) { .product-page-content { grid-template-columns: 1.1fr 0.9fr; } }
 
-        .gallery-container { 
-            display: flex; 
-            flex-direction: column; 
-            gap: 15px; 
-            width: 100%; 
-            padding: 20px; 
-            border-right: 1px solid var(--border-color); 
-        }
+        .gallery-container { display: flex; flex-direction: column; gap: 15px; padding: 25px; border-right: 1px solid var(--border-color); }
         .main-img-wrapper { 
-            background: #ffffff; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            width: 100%; 
-            aspect-ratio: 1/1; 
-            border: 1px solid var(--border-color); 
-            overflow: hidden;
-            position: relative;
+            background: #ffffff; display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1/1; border: 1px solid var(--border-color); overflow: hidden; position: relative; border-radius: 14px;
         }
-        .main-img-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: var(--transition);
-        }
+        .main-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
         .thumb-list { display: flex; gap: 10px; justify-content: center; overflow-x: auto; padding-top: 5px; }
-        .thumb-img { width: 65px; height: 65px; object-fit: cover; cursor: pointer; border: 2px solid transparent; transition: var(--transition); background: #fff; flex-shrink: 0; }
+        .thumb-img { width: 65px; height: 65px; object-fit: cover; cursor: pointer; border: 2px solid transparent; transition: var(--transition); background: #fff; flex-shrink: 0; border-radius: 8px; }
         .thumb-img:hover, .thumb-img.active { border-color: var(--accent); transform: translateY(-2px); }
 
         .product-details-side { padding: 30px 25px; display: flex; flex-direction: column; justify-content: flex-start; }
         .product-details-side h2 { font-weight: 900; text-transform: uppercase; font-size: 1.4rem; letter-spacing: 0.5px; line-height: 1.3; margin-bottom: 8px; }
         .product-details-side h3 { margin: 8px 0 18px; color: var(--text-main); font-weight: 900; font-size: 1.6rem; }
 
-        .size-btn { padding: 12px 5px; border: 1px solid var(--border-color); background: var(--bg-site); text-align: center; cursor: pointer; font-weight: 700; font-size: 0.85rem; transition: var(--transition); color: var(--text-main); }
+        .size-btn { padding: 12px 5px; border: 1px solid var(--border-color); background: var(--bg-site); text-align: center; cursor: pointer; font-weight: 700; font-size: 0.85rem; transition: var(--transition); color: var(--text-main); border-radius: 10px; }
         .size-btn:hover { border-color: var(--text-main); transform: translateY(-2px); }
         .size-btn.selected { background: var(--primary); color: #fff !important; border-color: var(--primary); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
         
-        .btn-buy-modal { width: 100%; padding: 16px; background: var(--accent); color: #000; border: none; font-weight: 900; cursor: pointer; margin-top: 20px; text-transform: uppercase; letter-spacing: 1px; transition: var(--transition); text-align: center; font-size: 0.95rem; box-shadow: 0 4px 15px rgba(0,230,118,0.3); }
+        .btn-buy-modal { width: 100%; padding: 16px; background: var(--accent); color: #000; border: none; font-weight: 900; cursor: pointer; margin-top: 20px; text-transform: uppercase; letter-spacing: 1px; transition: var(--transition); text-align: center; font-size: 0.95rem; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,230,118,0.3); }
         .btn-buy-modal:hover { background: var(--accent-hover); transform: translateY(-2px); }
-        .btn-buy-modal:disabled { background: #d32f2f !important; color: #ffffff !important; cursor: not-allowed; box-shadow: none !important; transform: none !important; opacity: 0.9; }
+        .btn-buy-modal:disabled { background: #d32f2f !important; color: #ffffff !important; cursor: not-allowed; opacity: 0.9; }
 
-        .info-accordion { margin-top: 15px; border: 1px solid var(--border-color); overflow: hidden; background: var(--bg-card); transition: var(--transition); }
-        .accordion-header { padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.5px; text-transform: uppercase; transition: var(--transition); }
+        .info-accordion { margin-top: 15px; border: 1px solid var(--border-color); overflow: hidden; background: var(--bg-card); transition: var(--transition); border-radius: 12px; }
+        .accordion-header { padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.5px; text-transform: uppercase; }
         .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding: 0 20px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
         .info-accordion.active .accordion-content { padding: 15px 20px; max-height: 200px; }
 
-        /* PÁGINA ESPECÍFICA QUEM SOMOS */
-        #aboutPage {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: var(--bg-site);
-            z-index: 2000;
-            overflow-y: auto;
-            padding: 30px 4%;
+        /* Floating WhatsApp */
+        .wa-float { 
+            position: fixed; bottom: 25px; left: 25px; background: #25d366; color: white; width: 55px; height: 55px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; z-index: 999; text-decoration: none; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); transition: var(--transition); 
+            border-radius: 50% !important;
         }
-        .about-container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            padding: 40px 30px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-        }
-        .about-title {
-            font-size: 1.8rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-            position: relative;
-            display: inline-block;
-        }
-        .about-title::after {
-            content: '';
-            display: block;
-            width: 50%;
-            height: 3px;
-            background: var(--accent);
-            margin: 8px auto 0;
-        }
-        .about-text {
-            font-size: 1rem;
-            line-height: 1.8;
-            color: var(--text-main);
-            margin-bottom: 30px;
-            font-weight: 500;
-        }
-        .about-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            max-width: 400px;
-            margin: 0 auto;
-        }
-        @media(min-width: 600px) {
-            .about-buttons {
-                flex-direction: row;
-            }
-        }
-        .about-btn {
-            flex: 1;
-            padding: 14px 20px;
-            font-weight: 900;
-            text-transform: uppercase;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            font-size: 0.9rem;
-            transition: var(--transition);
-        }
-        .about-btn-wa {
-            background: #25d366;
-            color: #ffffff;
-        }
-        .about-btn-wa:hover {
-            background: #1eb854;
-        }
-        .about-btn-ig {
-            background: #e1306c;
-            color: #ffffff;
-        }
-        .about-btn-ig:hover {
-            background: #c1275b;
-        }
+        .wa-float:hover { transform: scale(1.1); }
 
-        .related-products-section {
-            margin-top: 50px;
-            margin-bottom: 50px;
-            width: 100%;
-        }
-
-        /* RODAPÉ */
+        /* Rodapé */
         footer {
-            background: #09090b;
-            color: #ffffff;
-            padding: 60px 5% 30px;
-            border-top: 4px solid var(--accent);
-            position: relative;
-            overflow: hidden;
+            background: #111113; color: #ffffff; padding: 60px 5% 30px; border-top: 4px solid var(--accent); margin-top: 50px; border-top-left-radius: 24px; border-top-right-radius: 24px;
         }
-
         .footer-container { max-width: 1200px; margin: 0 auto; }
-        .footer-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 40px; margin-bottom: 45px; text-align: left; }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        @media(max-width: 768px) { .footer-grid { grid-template-columns: 1fr; gap: 30px; } }
+        .footer-bottom { border-top: 1px solid #222; padding-top: 25px; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: #a1a1aa; }
+        @media(max-width: 768px) { .footer-bottom { flex-direction: column; gap: 15px; text-align: center; } }
 
-        @media(min-width: 600px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media(min-width: 992px) { .footer-grid { grid-template-columns: 1.4fr 0.8fr 1fr 1fr; } }
-
-        .footer-brand p { font-size: 0.88rem; color: #a1a1aa; line-height: 1.6; margin-top: 15px; margin-bottom: 20px; }
-        .footer-socials { display: flex; gap: 12px; }
-        .footer-socials a { width: 38px; height: 38px; background: #18181b; color: #ffffff; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: var(--transition); font-size: 1.1rem; border: 1px solid #27272a; }
-
-        .footer-col h4 { font-size: 0.95rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #ffffff; margin-bottom: 20px; position: relative; padding-bottom: 8px; }
-        .footer-col h4::after { content: ''; position: absolute; bottom: 0; left: 0; width: 30px; height: 2px; background: var(--accent); }
-        .footer-links { list-style: none; }
-        .footer-links li { margin-bottom: 12px; }
-        .footer-links a { font-size: 0.85rem; color: #a1a1aa; text-decoration: none; transition: var(--transition); display: inline-flex; align-items: center; gap: 8px; }
-
-        .footer-contact-item { display: flex; align-items: flex-start; gap: 12px; font-size: 0.85rem; color: #a1a1aa; margin-bottom: 14px; line-height: 1.4; }
-        .footer-contact-item i { color: var(--accent); font-size: 1.1rem; margin-top: 2px; }
-
-        .footer-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-        .badge-pill { background: #18181b; border: 1px solid #27272a; padding: 6px 12px; font-size: 0.72rem; font-weight: 700; color: #d4d4d8; display: inline-flex; align-items: center; gap: 6px; }
-
-        .footer-bottom { border-top: 1px solid #18181b; padding-top: 25px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 15px; font-size: 0.78rem; color: #71717a; }
-        @media(min-width: 768px) { .footer-bottom { flex-direction: row; } }
-
-        .footer-payments { display: flex; gap: 12px; font-size: 1.4rem; color: #a1a1aa; }
-
-        .back-to-top { position: fixed; bottom: 25px; right: 25px; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 990; opacity: 0; visibility: hidden; transition: var(--transition); box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
-        .back-to-top.visible { opacity: 1; visibility: visible; }
-
-/* Pop-up / Toast de Notificação */
-.toast-notification {
-    position: fixed;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%) translateY(100px);
-    background: #000000;
-    color: #ffffff;
-    border: 1px solid var(--accent);
-    padding: 12px 24px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-    z-index: 10000;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.toast-notification.show {
-    transform: translateX(-50%) translateY(0);
-    opacity: 1;
-    visibility: visible;
-}
-
-.toast-notification i {
-    color: var(--accent);
-    font-size: 1.1rem;
-}
-
-/* =========================================================
-   CARROSEL DE TÊNIS (LAYOUT LIMPO SEM CAIXAS) - ÁREA 037
-   ========================================================= */
-.shoes-carousel-section {
-    width: 100%;
-    max-width: 1200px;
-    margin: 30px auto 10px;
-    padding: 0 4%;
-}
-
-.shoes-carousel-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 15px;
-}
-
-.carousel-section-title {
-    font-size: 1.2rem;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--text-main);
-}
-
-.carousel-section-title::before {
-    content: '';
-    display: inline-block;
-    width: 5px;
-    height: 22px;
-    background: var(--accent); /* Verde neon da Área 037 */
-}
-
-/* Indicador de Arraste (Mobile) */
-.swipe-indicator {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.72rem;
-    font-weight: 800;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.swipe-hand {
-    font-size: 0.85rem;
-    color: var(--accent);
-    animation: swipeAnim 1.8s infinite ease-in-out;
-}
-
-@keyframes swipeAnim {
-    0%, 100% { transform: translateX(0); opacity: 0.5; }
-    50% { transform: translateX(8px); opacity: 1; }
-}
-
-@media (min-width: 769px) {
-    .swipe-indicator { display: none; }
-}
-
-/* Container do Carrossel */
-.carousel-container-shoes {
-    position: relative;
-    width: 100%;
-}
-
-.carousel-track-shoes {
-    display: flex;
-    gap: 20px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
-    padding: 10px 5px 15px;
-    scrollbar-width: none;
-}
-
-.carousel-track-shoes::-webkit-scrollbar {
-    display: none;
-}
-
-/* Item Individual Limpo (Sem Card/Caixa) */
-.carousel-slide-shoes {
-    flex: 0 0 38%;
-    scroll-snap-align: start;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    cursor: pointer;
-    background: transparent;
-    border: none;
-    padding: 0;
-    transition: transform 0.3s ease;
-}
-
-@media (min-width: 769px) {
-    .carousel-slide-shoes {
-        flex: 0 0 15.5%;
-    }
-}
-
-.carousel-slide-shoes:hover {
-    transform: translateY(-6px);
-}
-
-/* Área da Imagem Solta */
-.slide-img-clean {
-    width: 100%;
-    height: 110px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-}
-
-.slide-img-clean img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    /* Sombra suave no tênis para destacar em fundos claros e escuros */
-    filter: drop-shadow(0px 10px 14px rgba(0, 0, 0, 0.35));
-    transition: transform 0.3s ease;
-}
-
-.carousel-slide-shoes:hover .slide-img-clean img {
-    transform: scale(1.12) rotate(-3deg);
-}
-
-.carousel-slide-shoes span {
-    margin-top: 12px;
-    font-size: 0.8rem;
-    font-weight: 800;
-    color: var(--text-main);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    text-align: center;
-    transition: color 0.3s ease;
-}
-
-.carousel-slide-shoes:hover span {
-    color: var(--accent); /* Acende em verde neon no hover */
-}
-
-/* Setas de Navegação (PC) */
-.carousel-arrow {
-    display: none;
-    position: absolute;
-    top: 40%;
-    transform: translateY(-50%);
-    background: var(--bg-card);
-    color: var(--text-main);
-    border: 1px solid var(--border-color);
-    width: 36px;
-    height: 36px;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    z-index: 10;
-    transition: var(--transition);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-}
-
-.carousel-arrow:hover {
-    background: var(--accent);
-    color: #000000;
-    border-color: var(--accent);
-}
-
-.carousel-arrow.prev { left: -15px; }
-.carousel-arrow.next { right: -15px; }
-
-@media (min-width: 769px) {
-    .carousel-arrow { display: flex; }
-}
-/* =========================================================
-   FUNDO FIXO DA LOJA (DESFOQUE REDUZIDO)
-   ========================================================= */
-.fundo-loja-fixo {
-    position: fixed;
-    top: 80px;
-    left: 0;
-    width: 100vw;
-    height: calc(100vh - 80px);
-    z-index: -1;
-    pointer-events: none;
-    background-image: url('fundo-pc.jpg'); /* Imagem de PC */
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    
-    /* 👇 Desfoque reduzido de 4px para 1.5px (bem nítido, mas sutil) */
-    filter: brightness(0.45) blur(0.5px);
-    transform: scale(1.01);
-}
-
-@media (max-width: 768px) {
-    .fundo-loja-fixo {
-        background-image: url('fundo-mobile.jpg'); /* Imagem de Celular */
-    }
-}
-
-/* Deixa as áreas transparentes */
-.search-section,
-.models-bar-container,
-.carousel-container,
-.banner-item,
-.section-banner-card,
-.shoes-carousel-section,
-.carousel-track-shoes,
-.carousel-slide-shoes {
-    background: transparent !important;
-    border-color: rgba(255, 255, 255, 0.15) !important;
-    box-shadow: none !important;
-}
-
-/* 👇 BOTÕES DE FILTRAGEM (CHIPS) TRANSPARENTES NO TOPO */
-.model-chip {
-    background: rgba(0, 0, 0, 0.35) !important; /* Fundo escuro bem transparente */
-    backdrop-filter: blur(4px); /* Efeito vidro sutil opcional */
-    color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.25) !important;
-}
-
-/* Efeito quando passa o mouse ou seleciona um botão */
-.model-chip:hover, 
-.model-chip.active {
-    background: var(--accent) !important; /* Acende no verde neon da loja */
-    color: #000000 !important;
-    border-color: var(--accent) !important;
-}
-
-.model-chip:hover i, 
-.model-chip.active i {
-    color: #000000 !important;
-}
-
-/* Garante leitura dos textos brancos sobre o fundo escuro */
-.brand-title,
-.carousel-section-title,
-.carousel-slide-shoes span,
-.swipe-indicator {
-    color: #ffffff !important;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-}
+        /* Toast de Notificação */
+        .toast-notification {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: #000000; color: #ffffff; border: 1px solid var(--accent); padding: 12px 24px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; display: flex; align-items: center; gap: 10px; z-index: 10000; opacity: 0; visibility: hidden; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        .toast-notification.show { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; }
     </style>
 </head>
 <body>
@@ -982,268 +286,119 @@
     <img src="logo2.png" alt="Logo">
 </div>
 
-<!-- FAIXA PROMO TOP -->
-<div class="top-promo-bar">
-    🔥 Aproveite: Compre acima de R$ 399,00 e ganhe FRETE GRÁTIS na sua compra! 📦
-</div>
-
-<!-- POP-UP DE NOTIFICAÇÃO (TOAST) -->
+<!-- TOAST DE CÓPIA -->
 <div id="copyToast" class="toast-notification">
-    <i class="fas fa-check-circle"></i>
+    <i class="fas fa-check-circle" style="color:var(--accent);"></i>
     <span>Link do produto copiado com sucesso!</span>
 </div>
 
+<!-- TOP BENEFÍCIOS BAR -->
+<div class="top-benefits-bar">
+    <span><i class="fas fa-truck"></i> Frete para todo o Brasil</span>
+    <span><i class="fas fa-credit-card"></i> Parcele em até 12x no cartão</span>
+    <span><i class="fas fa-shield-alt"></i> Compra 100% segura</span>
+</div>
+
+<!-- HEADER PRINCIPAL -->
 <header>
     <div class="header-left">
         <i class="fas fa-bars icon-btn" onclick="toggleSidebar('filterSide')"></i>
-        <a href="https://wa.me/5537999393098" target="_blank" class="fab fa-whatsapp icon-btn"></a>
+        <img src="logo2.png" alt="Área 037" style="height:45px; cursor:pointer;" onclick="closeAllPages()">
     </div>
-    
-    <!-- Logo Maior -->
-    <img src="logo2.png" style="height:65px; max-height:80%; cursor:pointer;" onclick="closeAllPages()">
-    
+
+    <ul class="nav-links">
+        <li><a class="active" onclick="reloadHome()">Início</a></li>
+        <li><a onclick="filterByTenis()">Tênis</a></li>
+        <li><a onclick="filterByNovidades()">Lançamentos</a></li>
+        <li><a onclick="filterByMaisVendidos()">Mais Vendidos</a></li>
+    </ul>
+
     <div class="header-right">
+        <div class="header-search">
+            <input type="text" id="searchInput" placeholder="Buscar produtos..." oninput="realTimeSearch()">
+            <i class="fas fa-search"></i>
+        </div>
         <a href="https://instagram.com/area.037" target="_blank" class="fab fa-instagram icon-btn"></a>
-        <i id="themeIcon" class="fas fa-moon icon-btn" onclick="toggleTheme()"></i>
         <div class="icon-btn" onclick="toggleSidebar('cartSide')">
             <i class="fas fa-shopping-bag"></i>
-            <span id="cartCount" style="position:absolute; top:-6px; right:-8px; background:#000; color:#fff; border: 1px solid var(--accent); font-size:0.65rem; width:16px; height:16px; display:flex; align-items:center; justify-content:center; font-weight:700;">0</span>
+            <span id="cartCount" style="position:absolute; top:-6px; right:-8px; background:var(--accent); color:#000; font-size:0.6rem; width:15px; height:15px; display:flex; align-items:center; justify-content:center; font-weight:900; border-radius:50%;">0</span>
         </div>
     </div>
 </header>
 
-<!-- BARRA DE PESQUISA FIXA -->
-<div class="search-section">
-    <div class="search-wrapper">
-        <input type="text" id="searchInput" placeholder="O que você está buscando?" oninput="realTimeSearch()">
-        <i class="fas fa-search"></i>
+<!-- HERO BANNER DE PONTA A PONTA (BANNER037.JPG) -->
+<div class="hero-banner-container">
+    <div class="hero-banner-box">
+        <img src="banner037.jpeg" alt="Área 037 Streetwear">
     </div>
 </div>
 
-<!-- BARRA DE SELEÇÃO DE MODELOS -->
-<div class="models-bar-container">
-    <div class="models-wrapper">
-        <div class="model-chip" onclick="filterByKeyword('')"><i class="fas fa-fire"></i> Todos</div>
-        <div class="model-chip" onclick="filterByKeyword('AIR MAX')"><i class="fas fa-shoe-prints"></i> Air Max 95</div>
-        <div class="model-chip" onclick="filterByKeyword('SHOX')"><i class="fas fa-shoe-prints"></i> Shox</div>
-        <div class="model-chip" onclick="filterByKeyword('DUNK')"><i class="fas fa-shoe-prints"></i> Dunk</div>
-        <div class="model-chip" onclick="filterByKeyword('AIR FORCE')"><i class="fas fa-shoe-prints"></i> Air Force</div>
-        <div class="model-chip" onclick="filterByKeyword('JORDAN')"><i class="fas fa-shoe-prints"></i> Jordan</div>
-        <div class="model-chip" onclick="filterByKeyword('TN')"><i class="fas fa-shoe-prints"></i> Nike TN</div>
-        <div class="model-chip" onclick="filterByKeyword('MIZUNO')"><i class="fas fa-shoe-prints"></i> Mizuno</div>
-        <div class="model-chip" onclick="filterByKeyword('ADIDAS')"><i class="fas fa-shoe-prints"></i> Adidas</div>
-    </div>
-</div>
-
-<!-- FLOATING WHATSAPP -->
-<a href="https://wa.me/55379993098" target="_blank" class="wa-float" title="Atendimento WhatsApp"><i class="fab fa-whatsapp"></i></a>
-
-<!-- BOTÃO VOLTAR AO TOPO -->
-<button class="back-to-top" id="backToTop" onclick="scrollToTop()" title="Voltar ao topo"><i class="fas fa-arrow-up"></i></button>
-
-<!-- OVERLAY DE SIDEBAR -->
-<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeAllSidebars()"></div>
-
-<!-- MENU LATERAL SUPERIOR (MARCAS) - ABRE DE CIMA PRA BAIXO -->
-<div id="filterSide" class="sidebar">
-    <div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-            <h2 style="font-weight:900; font-size:1.2rem; letter-spacing: 1px;">MARCAS</h2>
-            <i class="fas fa-times icon-btn" onclick="toggleSidebar('filterSide')"></i>
-        </div>
-        <div id="filterList" style="display: flex; flex-wrap: wrap; gap: 15px 25px;">
-            <p onclick="filterBy('ALL')" style="cursor:pointer; font-weight:700; font-size:0.9rem; color:var(--accent);">TODAS AS MARCAS</p>
-            <p onclick="filterBy('NIKE')" style="cursor:pointer; font-weight:700; font-size:0.9rem;">NIKE</p>
-            <p onclick="filterBy('MIZUNO')" style="cursor:pointer; font-weight:700; font-size:0.9rem;">MIZUNO</p>
-            <p onclick="filterBy('ADIDAS')" style="cursor:pointer; font-weight:700; font-size:0.9rem;">ADIDAS</p>
-            <p onclick="filterBy('PUMA')" style="cursor:pointer; font-weight:700; font-size:0.9rem;">PUMA</p>
-            <p onclick="filterBy('NEW BALANCE')" style="cursor:pointer; font-weight:700; font-size:0.9rem;">NEW BALANCE</p>
-            <div id="dynamicBrands" style="display: flex; flex-wrap: wrap; gap: 15px 25px;"></div>
+<!-- BARRA DE VANTAGENS -->
+<div class="features-bar">
+    <div class="feature-item">
+        <i class="fas fa-truck-fast"></i>
+        <div>
+            <h5>Envio rápido</h5>
+            <p>para todo o Brasil</p>
         </div>
     </div>
-    <div style="margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 15px;">
-        <p onclick="openAboutPage()" style="cursor:pointer; font-weight:700; font-size:0.9rem; margin-bottom:0;"><i class="fas fa-users"></i> Quem Somos</p>
-    </div>
-</div>
-
-<!-- CARRINHO -->
-<div id="cartSide" class="sidebar">
-    <div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
-            <h2 style="font-weight:900; font-size:1.2rem; letter-spacing: 1px;">SEU CARRINHO</h2>
-            <i class="fas fa-times icon-btn" onclick="toggleSidebar('cartSide')"></i>
-        </div>
-        <div id="cartItems" style="margin-top:25px; max-height: 60vh; overflow-y: auto;"></div>
-    </div>
-    <div style="border-top:1px solid var(--border-color); padding-top:20px; margin-top:20px">
-        <p style="display:flex; justify-content:space-between; font-weight: 700; font-size:1rem; margin-bottom:15px;">TOTAL: <span id="cartTotal" style="font-weight: 900;">R$ 0,00</span></p>
-        <button class="btn-buy-modal" onclick="sendToWhatsApp()" style="margin-top:0;">FINALIZAR PEDIDO</button>
-    </div>
-</div>
-
-<!-- VITRINE PRINCIPAL -->
-<div id="storefrontView">
-    <!-- CAMADA DO FUNDO FIXO -->
-    <div class="fundo-loja-fixo"></div>
-
-    <!-- CARROSSEL PRINCIPAL -->
-    <div class="carousel-container" id="mainBanner">
-        <div class="carousel-track" id="track">
-            <div class="banner-item" onclick="filterByKeyword('AIR MAX')">
-                <img src="air95banner.jpg" alt="Air Max 95 Banner">
-                <div class="banner-action-btn">
-                    <span>Confira Já</span>
-                    <i class="fas fa-arrow-right"></i>
-                </div>
-            </div>
-            <div class="banner-item" onclick="filterByKeyword('NOCTA')">
-                <img src="noctabanner.jpg" alt="Nike Nocta Banner">
-                <div class="banner-action-btn">
-                    <span>Confira Já</span>
-                    <i class="fas fa-arrow-right"></i>
-                </div>
-            </div>
-            <div class="banner-item" onclick="filterByKeyword('TN')">
-                <img src="tnbanner.jpg" alt="Nike TN Banner">
-                <div class="banner-action-btn">
-                    <span>Confira Já</span>
-                    <i class="fas fa-arrow-right"></i>
-                </div>
-            </div>
-        </div>
-        <div class="carousel-dots" id="carouselDots">
-            <div class="dot active" onclick="goToSlide(0)"></div>
-            <div class="dot" onclick="goToSlide(1)"></div>
-            <div class="dot" onclick="goToSlide(2)"></div>
+    <div class="feature-item">
+        <i class="fas fa-credit-card"></i>
+        <div>
+            <h5>Parcele em até 12x</h5>
+            <p>no cartão de crédito</p>
         </div>
     </div>
-
-<!-- CARROSEL DE TÊNIS -->
-<div class="shoes-carousel-section">
-    <div class="shoes-carousel-header">
-        <h2 class="carousel-section-title">NOSSOS MODELOS</h2>
-        <div class="swipe-indicator">
-            <i class="fas fa-hand-pointer swipe-hand"></i>
-            <span>Arraste para ver mais</span>
+    <div class="feature-item">
+        <i class="fas fa-shield-halved"></i>
+        <div>
+            <h5>Compra segura</h5>
+            <p>e protegida</p>
         </div>
     </div>
-
-    <div class="carousel-container-shoes">
-        <!-- Seta Esquerda (PC) -->
-        <button class="carousel-arrow prev" onclick="scrollCarroselTenis(-1)">
-            <i class="fas fa-chevron-left"></i>
-        </button>
-
-        <div class="carousel-track-shoes" id="trackTenis">
-            
-            <!-- ITEM 1: Air Max TN -->
-            <div class="carousel-slide-shoes" onclick="filterByKeyword('TN')">
-                <div class="slide-img-clean">
-                    <img src="tn.png" alt="Air Max TN">
-                </div>
-                <span>Air Max TN</span>
-            </div>
-
-            <!-- ITEM 2: Air Max 95 -->
-            <div class="carousel-slide-shoes" onclick="filterByKeyword('95')">
-                <div class="slide-img-clean">
-                    <img src="airmax95.png" alt="Air Max 95">
-                </div>
-                <span>Air Max 95</span>
-            </div>
-
-            <!-- ITEM 3: Puma 180 -->
-            <div class="carousel-slide-shoes" onclick="filterByKeyword('180')">
-                <div class="slide-img-clean">
-                    <img src="puma180.png" alt="Puma 180">
-                </div>
-                <span>Puma 180</span>
-            </div>
-
-            <!-- ITEM 4: Nike Shox -->
-            <div class="carousel-slide-shoes" onclick="filterByKeyword('SHOX')">
-                <div class="slide-img-clean">
-                    <img src="shox.png" alt="Nike Shox">
-                </div>
-                <span>Nike Shox</span>
-            </div>
-
-            <!-- ITEM 5: Nocta -->
-            <div class="carousel-slide-shoes" onclick="filterByKeyword('NOCTA')">
-                <div class="slide-img-clean">
-                    <img src="nocta.png" alt="Nocta">
-                </div>
-                <span>Nike Nocta</span>
-            </div>
-
-            <!-- ITEM 6: Air Force -->
-            <div class="carousel-slide-shoes" onclick="filterByKeyword('FORCE')">
-                <div class="slide-img-clean">
-                    <img src="airforce.png" alt="Air Force">
-                </div>
-                <span>Air Force</span>
-            </div>
-
-<!-- ITEM 7: Asics gel -->
-            <div class="carousel-slide-shoes" onclick="filterByKeyword('asics')">
-                <div class="slide-img-clean">
-                    <img src="asics.png" alt="Asics">
-                </div>
-                <span>Asics</span>
-            </div>
-
-<!-- ITEM 8:Mizuno -->
-            <div class="carousel-slide-shoes" onclick="filterByKeyword('mizuno')">
-                <div class="slide-img-clean">
-                    <img src="mizuno.png" alt="mizuno">
-                </div>
-                <span>Mizuno</span>
-            </div>
-
-        </div>
-
-        <!-- Seta Direita (PC) -->
-        <button class="carousel-arrow next" onclick="scrollCarroselTenis(1)">
-            <i class="fas fa-chevron-right"></i>
-        </button>
-    </div>
-</div>
-
-    <!-- PRODUTOS EM GRIDS -->
-    <div class="vitrine-produtos-wrapper">
-        <div id="nikeSections"></div>
-        <div id="mizunoSections"></div>
-        <div id="othersWrapper"></div>
-    </div>
-</div>
-
-<!-- PÁGINA ESPECÍFICA QUEM SOMOS -->
-<div id="aboutPage">
-    <div class="product-page-container">
-        <button onclick="closeAllPages()" style="background:var(--bg-card); border:1px solid var(--border-color); color:var(--text-main); cursor:pointer; font-weight:800; letter-spacing:0.5px; display:inline-flex; align-items:center; gap:8px; text-transform:uppercase; font-size:0.8rem; padding: 10px 16px; margin-bottom:20px; transition: var(--transition);">
-            <i class="fas fa-arrow-left"></i> Voltar para a loja
-        </button>
-        <div class="about-container">
-            <h1 class="about-title">QUEM SOMOS</h1>
-            <p class="about-text">
-                A ÁREA 037 é referência para quem busca sneakers de alta qualidade e vive o streetwear intensamente no dia a dia. Desde 2022 no corre, trazendo estilo, exclusividade e máxima autenticidade para amantes da cultura sneakerhead em todo o Brasil.
-            </p>
-            <div class="about-buttons">
-                <a href="https://instagram.com/area.037" target="_blank" class="about-btn about-btn-ig">
-                    <i class="fab fa-instagram"></i> Instagram
-                </a>
-                <a href="https://wa.me/5537999393098" target="_blank" class="about-btn about-btn-wa">
-                    <i class="fab fa-whatsapp"></i> WhatsApp
-                </a>
-            </div>
+    <div class="feature-item">
+        <i class="fab fa-whatsapp"></i>
+        <div>
+            <h5>Atendimento</h5>
+            <p>via WhatsApp</p>
         </div>
     </div>
 </div>
 
-<!-- PÁGINA DO PRODUTO -->
+<!-- SEÇÃO DE CATEGORIAS -->
+<div class="categories-section">
+    <h2 class="model-title" style="margin-bottom: 15px;">Categorias</h2>
+    <div class="categories-grid">
+        <div class="category-card" onclick="filterByKeyword('TN')">
+            <img src="tn.png" alt="TN">
+            <span>TN</span>
+        </div>
+        <div class="category-card" onclick="filterByKeyword('AIR MAX')">
+            <img src="airmax95.png" alt="Air Max 95">
+            <span>Air Max 95</span>
+        </div>
+        <div class="category-card" onclick="filterByKeyword('NEW BALANCE')">
+            <img src="puma180.png" alt="New Balance">
+            <span>New Balance</span>
+        </div>
+        <div class="category-card" onclick="filterByKeyword('AIR FORCE')">
+            <img src="airforce.png" alt="Air Force">
+            <span>Air Force</span>
+        </div>
+        <div class="category-card" onclick="filterByKeyword('SHOX')">
+            <img src="shox.png" alt="Nike Shox">
+            <span>Nike Shox</span>
+        </div>
+    </div>
+</div>
+
+<!-- VITRINE DE MODELOS COM CARROSSEL E BANNERS ESPECÍFICOS -->
+<div id="modelSectionsWrapper"></div>
+
+<!-- PÁGINA DO PRODUTO (INDIVIDUAL) -->
 <div id="productPage">
     <div class="product-page-container">
-        <button onclick="closeProductPage()" style="background:var(--bg-card); border:1px solid var(--border-color); color:var(--text-main); cursor:pointer; font-weight:800; letter-spacing:0.5px; display:inline-flex; align-items:center; gap:8px; text-transform:uppercase; font-size:0.8rem; padding: 10px 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); transition: var(--transition);">
+        <button onclick="closeProductPage()" style="background:var(--bg-card); border:1px solid var(--border-color); color:var(--text-main); cursor:pointer; font-weight:800; display:inline-flex; align-items:center; gap:8px; text-transform:uppercase; font-size:0.8rem; padding: 10px 18px; border-radius:10px; margin-bottom:20px; transition: var(--transition);">
             <i class="fas fa-arrow-left"></i> Voltar para a loja
         </button>
         
@@ -1259,7 +414,7 @@
                 <h2 id="modalName"></h2>
                 <h3 id="modalPrice"></h3>
                 
-                <p style="margin-bottom:12px; font-weight:700; font-size:0.75rem; color:var(--text-muted); letter-spacing: 0.5px; text-transform: uppercase;">Selecione o Tamanho:</p>
+                <p style="margin-bottom:12px; font-weight:700; font-size:0.75rem; color:var(--text-muted); text-transform: uppercase;">Selecione o Tamanho:</p>
                 <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:15px;" id="sizes">
                     <div class="size-btn" onclick="selectSize(this)">38</div>
                     <div class="size-btn" onclick="selectSize(this)">39</div>
@@ -1271,9 +426,9 @@
 
                 <button class="btn-buy-modal" id="btnAddToCart" onclick="confirmCart()">Adicionar ao Carrinho</button>
                 
-<button onclick="copyProductLink(selectedProduct.id)" style="width:100%; padding:12px; margin-top:10px; background:transparent; border:1px solid var(--border-color); font-weight:800; cursor:pointer; text-transform:uppercase; display:flex; align-items:center; justify-content:center; gap:8px; color:var(--text-main);">
-    <i class="fas fa-share-alt"></i> Compartilhar / Copiar Link
-</button>
+                <button onclick="copyProductLink(selectedProduct.id)" style="width:100%; padding:12px; margin-top:10px; background:transparent; border:1px solid var(--border-color); font-weight:800; cursor:pointer; text-transform:uppercase; display:flex; align-items:center; justify-content:center; gap:8px; color:var(--text-main); border-radius:10px;">
+                    <i class="fas fa-share-alt"></i> Copiar Link do Produto
+                </button>
 
                 <div class="info-accordion">
                     <div class="accordion-header" onclick="toggleAccordion(this)">
@@ -1293,173 +448,88 @@
                     </div>
                     <div class="accordion-content">
                         <p>⚡ <b>Pix:</b> Pagamento simplificado com aprovação instantânea.</p>
-                        <p style="margin-top:6px;">💳 <b>Cartão de Crédito:</b> Parcelamento facilitado via link seguro de pagamento.</p>
+                        <p style="margin-top:6px;">💳 <b>Cartão de Crédito:</b> Parcelamento facilitado via link seguro.</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="related-products-section">
-            <h2 class="brand-title scroll-reveal">QUEM VIU, VIU TAMBÉM</h2>
+        <div style="margin-top: 50px; margin-bottom: 50px;">
+            <h2 class="model-title" style="margin-bottom: 20px;">Quem Viu, Viu Também</h2>
             <div class="grid" id="relatedProductsGrid"></div>
         </div>
     </div>
-
-    <!-- RODAPÉ NA PÁGINA DO PRODUTO -->
-    <footer>
-        <div class="footer-container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <img src="logo2.png" alt="Área 037 Logo" style="height: 45px; filter: brightness(0) invert(1);">
-                    <p>Referência no streetwear e cultura sneakerhead. Desde 2022 entregando estilo, exclusividade e qualidade com envio rápido para todo o Brasil.</p>
-                    <div class="footer-socials">
-                        <a href="https://instagram.com/area.037" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="https://wa.me/55379999393098" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                    </div>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Navegação</h4>
-                    <ul class="footer-links">
-                        <li><a href="javascript:void(0)" onclick="closeAllPages(); scrollToTop();"><i class="fas fa-chevron-right" style="font-size:0.6rem; color:var(--accent);"></i> Início</a></li>
-                        <li><a href="javascript:void(0)" onclick="filterByKeyword('AIR MAX')"><i class="fas fa-chevron-right" style="font-size:0.6rem; color:var(--accent);"></i> Air Max 95</a></li>
-                        <li><a href="javascript:void(0)" onclick="filterByKeyword('SHOX')"><i class="fas fa-chevron-right" style="font-size:0.6rem; color:var(--accent);"></i> Nike Shox</a></li>
-                        <li><a href="javascript:void(0)" onclick="filterByKeyword('JORDAN')"><i class="fas fa-chevron-right" style="font-size:0.6rem; color:var(--accent);"></i> Air Jordan</a></li>
-                        <li><a href="javascript:void(0)" onclick="openAboutPage()"><i class="fas fa-chevron-right" style="font-size:0.6rem; color:var(--accent);"></i> Quem Somos</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Atendimento</h4>
-                    <div class="footer-contact-item">
-                        <i class="fab fa-whatsapp"></i>
-                        <div>
-                            <strong style="color:#fff; display:block;">WhatsApp:</strong>
-                            <a href="https://wa.me/5537999393098" target="_blank" style="color:#a1a1aa; text-decoration:none;">(37) 99874-4383</a>
-                        </div>
-                    </div>
-                    <div class="footer-contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <div>
-                            <strong style="color:#fff; display:block;">E-mail:</strong>
-                            <span>contato@area037.com</span>
-                        </div>
-                    </div>
-                    <div class="footer-contact-item">
-                        <i class="fas fa-clock"></i>
-                        <div>
-                            <strong style="color:#fff; display:block;">Horário:</strong>
-                            <span>Seg a Sáb: 09h às 20h</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Garantia & Envio</h4>
-                    <p style="font-size: 0.82rem; color: #a1a1aa; margin-bottom: 15px;">Compra 100% segura com rastreamento direto e suporte dedicado.</p>
-                    <div class="footer-badges">
-                        <span class="badge-pill"><i class="fas fa-truck" style="color:var(--accent);"></i> Envios Brasil</span>
-                        <span class="badge-pill"><i class="fas fa-shield-alt" style="color:var(--accent);"></i> 100% Seguro</span>
-                        <span class="badge-pill"><i class="fas fa-bolt" style="color:var(--accent);"></i> Pix Instantâneo</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2026 Área 037 Streetwear. Todos os direitos reservados.</p>
-                <div class="footer-payments">
-                    <i class="fab fa-cc-visa" title="Visa"></i>
-                    <i class="fab fa-cc-mastercard" title="Mastercard"></i>
-                    <i class="fas fa-pix" title="Pix"></i>
-                    <i class="fas fa-barcode" title="Boleto"></i>
-                </div>
-            </div>
-        </div>
-    </footer>
 </div>
 
-<!-- RODAPÉ PRINCIPAL (DA VITRINE) -->
-<footer id="mainFooter">
+<!-- OVERLAY DE SIDEBAR -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeAllSidebars()"></div>
+
+<!-- MENU LATERAL DINÂMICO POR MARCAS E MODELOS -->
+<div id="filterSide" class="sidebar">
+    <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <h2 style="font-weight:900; font-size:1.2rem; letter-spacing: 1px;">MARCAS E MODELOS</h2>
+            <i class="fas fa-times icon-btn" onclick="toggleSidebar('filterSide')"></i>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 5px;" id="sidebarBrandModelList">
+            <p onclick="filterByModel('ALL'); closeAllSidebars();" style="cursor:pointer; font-weight:800; font-size:0.9rem; color:var(--accent); padding: 8px 0; border-bottom: 1px solid var(--border-color);">TODOS OS PRODUTOS</p>
+        </div>
+    </div>
+</div>
+
+<!-- CARRINHO -->
+<div id="cartSide" class="sidebar">
+    <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
+            <h2 style="font-weight:900; font-size:1.2rem; letter-spacing: 1px;">SEU CARRINHO</h2>
+            <i class="fas fa-times icon-btn" onclick="toggleSidebar('cartSide')"></i>
+        </div>
+        <div id="cartItems" style="margin-top:25px; max-height: 60vh; overflow-y: auto;"></div>
+    </div>
+    <div style="border-top:1px solid var(--border-color); padding-top:20px; margin-top:20px">
+        <p style="display:flex; justify-content:space-between; font-weight: 700; font-size:1rem; margin-bottom:15px;">TOTAL: <span id="cartTotal" style="font-weight: 900;">R$ 0,00</span></p>
+        <button style="width:100%; padding:15px; background:var(--accent); color:#000; border:none; font-weight:900; cursor:pointer; text-transform:uppercase; border-radius:12px;" onclick="sendToWhatsApp()">FINALIZAR PEDIDO</button>
+    </div>
+</div>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/5537999393098" target="_blank" class="wa-float" title="Atendimento WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<!-- RODAPÉ -->
+<footer>
     <div class="footer-container">
         <div class="footer-grid">
-            <div class="footer-brand">
-                <img src="logo2.png" alt="Área 037 Logo" style="height: 45px; filter: brightness(0) invert(1);">
-                <p>Referência no streetwear e cultura sneakerhead. Desde 2022 entregando estilo, exclusividade e qualidade com envio rápido para todo o Brasil.</p>
-                <div class="footer-socials">
-                    <a href="https://instagram.com/area.037" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="https://wa.me/5537998744383" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                </div>
+            <div>
+                <img src="logo2.png" alt="Logo" style="height: 45px; filter: brightness(0) invert(1); margin-bottom: 15px;">
+                <p style="font-size: 0.85rem; color: #a1a1aa; line-height: 1.6;">Vivendo streetwear todos os dias. Desde 2022 trazendo exclusividade e qualidade para você.</p>
             </div>
-
-            <div class="footer-col">
-                <h4>Navegação</h4>
-                <ul class="footer-links">
-                    <li><a href="javascript:void(0)" onclick="closeAllPages(); scrollToTop();"><i class="fas fa-chevron-right" style="font-size:0.6rem; color:var(--accent);"></i> Início</a></li>
-                    <li><a href="javascript:void(0)" onclick="filterByKeyword('AIR MAX')"><i class="fas fa-chevron-right" style="font-size:0.6rem; color:var(--accent);"></i> Air Max 95</a></li>
-                    <li><a href="javascript:void(0)" onclick="filterByKeyword('SHOX')"><i class="fas fa-chevron-right" style="font-size:0.6rem; color:var(--accent);"></i> Nike Shox</a></li>
-                    <li><a href="javascript:void(0)" onclick="filterByKeyword('JORDAN')"><i class="fas fa-chevron-right" style="font-size:0.6rem; color:var(--accent);"></i> Air Jordan</a></li>
-                    <li><a href="javascript:void(0)" onclick="openAboutPage()"><i class="fas fa-chevron-right" style="font-size:0.6rem; color:var(--accent);"></i> Quem Somos</a></li>
-                </ul>
+            <div>
+                <h4 style="font-size: 0.9rem; text-transform: uppercase; margin-bottom: 15px; color:#fff;">Atendimento</h4>
+                <p style="font-size: 0.82rem; color: #a1a1aa; margin-bottom: 8px;"><i class="fab fa-whatsapp" style="color:var(--accent);"></i> (37) 99874-4383</p>
+                <p style="font-size: 0.82rem; color: #a1a1aa;"><i class="fas fa-envelope" style="color:var(--accent);"></i> contato@area037.com</p>
             </div>
-
-            <div class="footer-col">
-                <h4>Atendimento</h4>
-                <div class="footer-contact-item">
-                    <i class="fab fa-whatsapp"></i>
-                    <div>
-                        <strong style="color:#fff; display:block;">WhatsApp:</strong>
-                        <a href="https://wa.me/5537998744383" target="_blank" style="color:#a1a1aa; text-decoration:none;">(37) 99874-4383</a>
-                    </div>
-                </div>
-                <div class="footer-contact-item">
-                    <i class="fas fa-envelope"></i>
-                    <div>
-                        <strong style="color:#fff; display:block;">E-mail:</strong>
-                        <span>contato@area037.com</span>
-                    </div>
-                </div>
-                <div class="footer-contact-item">
-                    <i class="fas fa-clock"></i>
-                    <div>
-                        <strong style="color:#fff; display:block;">Horário:</strong>
-                        <span>Seg a Sáb: 09h às 20h</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="footer-col">
-                <h4>Garantia & Envio</h4>
-                <p style="font-size: 0.82rem; color: #a1a1aa; margin-bottom: 15px;">Compra 100% segura com rastreamento direto e suporte dedicado.</p>
-                <div class="footer-badges">
-                    <span class="badge-pill"><i class="fas fa-truck" style="color:var(--accent);"></i> Envios Brasil</span>
-                    <span class="badge-pill"><i class="fas fa-shield-alt" style="color:var(--accent);"></i> 100% Seguro</span>
-                    <span class="badge-pill"><i class="fas fa-bolt" style="color:var(--accent);"></i> Pix Instantâneo</span>
-                </div>
+            <div>
+                <h4 style="font-size: 0.9rem; text-transform: uppercase; margin-bottom: 15px; color:#fff;">Redes Sociais</h4>
+                <p style="font-size: 0.82rem; color: #a1a1aa;"><i class="fab fa-instagram" style="color:var(--accent);"></i> @area.037</p>
             </div>
         </div>
-
         <div class="footer-bottom">
             <p>&copy; 2026 Área 037 Streetwear. Todos os direitos reservados.</p>
-            <div class="footer-payments">
-                <i class="fab fa-cc-visa" title="Visa"></i>
-                <i class="fab fa-cc-mastercard" title="Mastercard"></i>
-                <i class="fas fa-pix" title="Pix"></i>
-                <i class="fas fa-barcode" title="Boleto"></i>
+            <div style="display: flex; gap: 15px; font-size: 1.3rem; color: #a1a1aa;">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fas fa-pix"></i>
             </div>
         </div>
     </div>
 </footer>
 
 <script>
-    let lastScrollPosition = 0;
-
     window.addEventListener('load', () => {
         setTimeout(() => {
             const splash = document.getElementById('splashScreen');
             if(splash) { splash.style.opacity = '0'; splash.style.visibility = 'hidden'; }
-        }, 1200);
-        
-        handleScrollAnimations();
+        }, 1000);
     });
 
     const firebaseConfig = {
@@ -1476,229 +546,266 @@
 
     let allProducts = [], cart = [], selectedSize = null, selectedProduct = null;
 
-    function trackPageView() {
-        const agora = Date.now();
-        const ultimoAcesso = localStorage.getItem('area037_last_visit');
-        
-        if (!ultimoAcesso || (agora - Number(ultimoAcesso) > 5 * 60 * 1000)) {
-            db.ref("acessos").push({
-                timestamp: firebase.database.ServerValue.TIMESTAMP
-            }).then(() => {
-                localStorage.setItem('area037_last_visit', agora.toString());
-            }).catch(err => console.log("Erro rastreio:", err));
-        }
-    }
-    trackPageView();
-
-    const nikeCategories = [
-        { key: "AIR MAX", label: "NIKE AIR MAX (95 / OUTROS)" },
+    const modelCategories = [
+        { key: "AIR MAX", label: "NIKE AIR MAX (95 / OUTROS)", banner: "air95banner.jpg" },
+        { key: "TN", label: "NIKE TN / PLUS", banner: "tnbanner.jpg" },
+        { key: "NOCTA", label: "NIKE NOCTA", banner: "noctabanner.jpg" },
         { key: "SHOX", label: "NIKE SHOX" },
         { key: "DUNK", label: "NIKE DUNK" },
-        { key: "NOCTA", label: "NIKE NOCTA", banner: "noctabanner.jpg" },
         { key: "JORDAN", label: "AIR JORDAN" },
         { key: "AIR FORCE", label: "NIKE AIR FORCE" },
-        { key: "DN", label: "NIKE DN" },
-        { key: "TN", label: "NIKE TN / PLUS", banner: "tnbanner.jpg" }
+        { key: "MIZUNO", label: "MIZUNO" }
     ];
 
-   db.ref("produtos").on("value", snap => {
-    const data = snap.val();
-    allProducts = data ? Object.keys(data).map(k => ({id:k, ...data[k]})) : [];
-    organizeGrid(allProducts);
-    renderDynamicFilters();
+    db.ref("produtos").on("value", snap => {
+        const data = snap.val();
+        allProducts = data ? Object.keys(data).map(k => ({id:k, ...data[k]})) : [];
+        organizeByModels(allProducts);
+        buildDynamicSidebar();
 
-    // --- ADICIONE ESTA PARTE ABAIXO ---
-    const urlParams = new URLSearchParams(window.location.search);
-    const productIdFromURL = urlParams.get('p');
-    if (productIdFromURL) {
-        // Aguarda carregar os produtos e abre a página do produto diretamente pelo ID
-        setTimeout(() => {
-            openProductPage(productIdFromURL);
-        }, 300);
-    }
-});
+        const urlParams = new URLSearchParams(window.location.search);
+        const productIdFromURL = urlParams.get('p');
+        if (productIdFromURL) {
+            setTimeout(() => { openProductPage(productIdFromURL); }, 300);
+        }
+    });
 
     function getTagHTML(tagRaw) {
         if (!tagRaw || tagRaw === 'nenhuma' || tagRaw === 'none' || tagRaw === '') return '';
-        
         const cleanTag = String(tagRaw).toLowerCase().trim();
-        let label = '';
-        let tagClass = '';
-
-        if (cleanTag === 'mais_vendido' || cleanTag === 'mais vendido' || cleanTag === 'mais_pedido' || cleanTag === 'mais pedido') {
-            label = 'Mais Vendido';
-            tagClass = 'tag-mais_vendido';
-        } else if (cleanTag === 'esgotado') {
-            label = 'Esgotado';
-            tagClass = 'tag-esgotado';
-        } else if (cleanTag === 'novidade') {
-            label = 'Novidade';
-            tagClass = 'tag-novidade';
-        } else {
-            label = tagRaw;
-            tagClass = `tag-${cleanTag.replace(/\s+/g, '_')}`;
-        }
-
+        let label = '', tagClass = '';
+        if (cleanTag.includes('vendido') || cleanTag.includes('pedido')) { label = 'Mais Vendido'; tagClass = 'tag-mais_vendido'; }
+        else if (cleanTag === 'esgotado') { label = 'Esgotado'; tagClass = 'tag-esgotado'; }
+        else if (cleanTag === 'novidade') { label = 'Novidade'; tagClass = 'tag-novidade'; }
+        else { label = tagRaw; tagClass = `tag-${cleanTag.replace(/\s+/g, '_')}`; }
         return `<span class="product-tag ${tagClass}">${label}</span>`;
     }
 
     function isProductEsgotado(p) {
         if(!p || !p.tag) return false;
-        const tag = String(p.tag).toLowerCase().trim();
-        return tag === 'esgotado';
+        return String(p.tag).toLowerCase().trim() === 'esgotado';
     }
 
-    function organizeGrid(list) {
-        const nikeSections = document.getElementById('nikeSections');
-        const mizunoSections = document.getElementById('mizunoSections');
-        const othersWrapper = document.getElementById('othersWrapper');
-        
-        nikeSections.innerHTML = ''; mizunoSections.innerHTML = ''; othersWrapper.innerHTML = '';
+    // Constrói dinamicamente o menu lateral com todas as marcas cadastradas e seus modelos via setinha
+    function buildDynamicSidebar() {
+        const sbList = document.getElementById('sidebarBrandModelList');
+        if(!sbList) return;
+
+        let brandMap = {};
+        allProducts.forEach(p => {
+            let brand = p.brand ? p.brand.trim().toUpperCase() : 'OUTROS';
+            if(!brandMap[brand]) brandMap[brand] = new Set();
+            if(p.name) brandMap[brand].add(p.name.toUpperCase());
+        });
+
+        let html = `<p onclick="filterByModel('ALL'); closeAllSidebars();" style="cursor:pointer; font-weight:800; font-size:0.9rem; color:var(--accent); padding: 10px 0; border-bottom: 1px solid var(--border-color);">TODOS OS PRODUTOS</p>`;
+
+        for(let brand in brandMap) {
+            let models = Array.from(brandMap[brand]);
+            html += `
+            <div class="brand-menu-item">
+                <div class="brand-menu-header" onclick="toggleBrandSubmenu(this)">
+                    <span>${brand}</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="model-submenu">
+                    <span onclick="filterByModel('${brand}'); closeAllSidebars();" style="font-weight:800; color:var(--text-main);">Ver tudo de ${brand}</span>
+                    ${models.map(m => `<span onclick="filterByKeyword('${m.replace(/'/g, "\\'")}'); closeAllSidebars();">${m}</span>`).join('')}
+                </div>
+            </div>`;
+        }
+
+        sbList.innerHTML = html;
+    }
+
+    function toggleBrandSubmenu(header) {
+        header.classList.toggle('active');
+        header.parentElement.classList.toggle('active');
+    }
+
+    function organizeByModels(list) {
+        const container = document.getElementById('modelSectionsWrapper');
+        if(!container) return;
+
+        if(list.length === 0) {
+            container.innerHTML = `<p style="text-align:center; padding: 40px; color:#666; font-weight:700;">Nenhum produto encontrado.</p>`;
+            return;
+        }
 
         const cleanList = list.map(p => ({
             ...p,
-            brandClean: p.brand ? p.brand.trim().toUpperCase() : '',
-            nameUpper: p.name ? p.name.toUpperCase() : ''
-        })).sort((a, b) => a.nameUpper.localeCompare(b.nameUpper));
+            nameUpper: p.name ? p.name.toUpperCase() : '',
+            brandUpper: p.brand ? p.brand.toUpperCase() : ''
+        }));
 
-        let nikeProducts = cleanList.filter(p => p.brandClean === 'NIKE');
-        nikeCategories.forEach(cat => {
-            const filtered = nikeProducts.filter(p => p.nameUpper.includes(cat.key));
-            if(filtered.length > 0) {
-                let bannerHTML = '';
-                if(cat.banner) {
-                    bannerHTML = `
-                        <div class="section-banner-container">
-                            <div class="section-banner-card" onclick="filterByKeyword('${cat.key}')">
-                                <img src="${cat.banner}" alt="${cat.label} Banner">
-                            </div>
-                        </div>
-                    `;
-                }
-                nikeSections.innerHTML += `${bannerHTML}<h2 class="brand-title">${cat.label}</h2><div class="grid">${filtered.map(p => card(p)).join('')}</div>`;
-                nikeProducts = nikeProducts.filter(p => !filtered.includes(p));
+        let htmlContent = '';
+        let assignedProductIds = new Set();
+
+        modelCategories.forEach(cat => {
+            const filtered = cleanList.filter(p => p.nameUpper.includes(cat.key) || p.brandUpper.includes(cat.key));
+            if(filtered.length === 0) return;
+
+            filtered.forEach(p => assignedProductIds.add(p.id));
+
+            let bannerHTML = '';
+            if(cat.banner) {
+                bannerHTML = `
+                <div class="section-banner-container">
+                    <div class="section-banner-card" onclick="filterByModel('${cat.key}')">
+                        <img src="${cat.banner}" alt="${cat.label} Banner">
+                    </div>
+                </div>`;
             }
+
+            htmlContent += `
+            ${bannerHTML}
+            <div class="model-section-container">
+                <div class="model-header-flex">
+                    <h2 class="model-title">${cat.label}</h2>
+                    <span class="see-all-link" onclick="filterByModel('${cat.key}')">Ver mais modelos <i class="fas fa-arrow-right"></i></span>
+                </div>
+                <div class="model-carousel-wrapper">
+                    <div class="model-carousel-track">
+                        ${filtered.map(p => `
+                            <div class="model-slide-item" onclick="openProductPage('${p.id}')">
+                                <div class="p-card-img-box">
+                                    ${getTagHTML(p.tag)}
+                                    <img src="${p.img}" alt="${p.name}" loading="lazy">
+                                </div>
+                                <div style="padding:14px; flex-grow:1; display:flex; flex-direction:column; justify-content:space-between;">
+                                    <div>
+                                        <p style="font-weight:700; font-size:0.78rem; height:32px; overflow:hidden; text-transform:uppercase; color:var(--text-main);">${p.name}</p>
+                                        <p style="font-weight:900; font-size:1rem; margin:6px 0 12px; color:var(--text-main)">R$ ${Number(p.price).toLocaleString('pt-br', {minimumFractionDigits:2})}</p>
+                                    </div>
+                                    <button class="btn-card-action" onclick="event.stopPropagation(); openProductPage('${p.id}')">
+                                        <i class="fas fa-eye"></i> Ver Detalhes
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>`;
         });
-        if(nikeProducts.length > 0) {
-            nikeSections.innerHTML += `<h2 class="brand-title">OUTROS MODELOS NIKE</h2><div class="grid">${nikeProducts.map(p => card(p)).join('')}</div>`;
+
+        const otherProducts = cleanList.filter(p => !assignedProductIds.has(p.id));
+        if(otherProducts.length > 0) {
+            htmlContent += `
+            <div class="model-section-container">
+                <div class="model-header-flex">
+                    <h2 class="model-title">Outros Modelos</h2>
+                    <span class="see-all-link" onclick="filterByModel('OUTROS')">Ver todos <i class="fas fa-arrow-right"></i></span>
+                </div>
+                <div class="model-carousel-wrapper">
+                    <div class="model-carousel-track">
+                        ${otherProducts.map(p => `
+                            <div class="model-slide-item" onclick="openProductPage('${p.id}')">
+                                <div class="p-card-img-box">
+                                    ${getTagHTML(p.tag)}
+                                    <img src="${p.img}" alt="${p.name}" loading="lazy">
+                                </div>
+                                <div style="padding:14px; flex-grow:1; display:flex; flex-direction:column; justify-content:space-between;">
+                                    <div>
+                                        <p style="font-weight:700; font-size:0.78rem; height:32px; overflow:hidden; text-transform:uppercase; color:var(--text-main);">${p.name}</p>
+                                        <p style="font-weight:900; font-size:1rem; margin:6px 0 12px; color:var(--text-main)">R$ ${Number(p.price).toLocaleString('pt-br', {minimumFractionDigits:2})}</p>
+                                    </div>
+                                    <button class="btn-card-action" onclick="event.stopPropagation(); openProductPage('${p.id}')">
+                                        <i class="fas fa-eye"></i> Ver Detalhes
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>`;
         }
 
-        let mizunoProducts = cleanList.filter(p => p.brandClean === 'MIZUNO');
-        if(mizunoProducts.length > 0) {
-            mizunoSections.innerHTML += `<h2 class="brand-title">MIZUNO</h2><div class="grid">${mizunoProducts.map(p => card(p)).join('')}</div>`;
+        container.innerHTML = htmlContent;
+    }
+
+    function reloadHome() {
+        document.getElementById('productPage').style.display = 'none';
+        organizeByModels(allProducts);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterByTenis() {
+        document.getElementById('productPage').style.display = 'none';
+        organizeByModels(allProducts);
+        window.scrollTo({ top: 400, behavior: 'smooth' });
+    }
+
+    function filterByNovidades() {
+        document.getElementById('productPage').style.display = 'none';
+        const filtered = allProducts.filter(p => p.tag && String(p.tag).toLowerCase().includes('novidade'));
+        renderGridView(filtered, "Lançamentos (Novidades)");
+    }
+
+    function filterByMaisVendidos() {
+        document.getElementById('productPage').style.display = 'none';
+        const filtered = allProducts.filter(p => p.tag && (String(p.tag).toLowerCase().includes('vendido') || String(p.tag).toLowerCase().includes('pedido')));
+        renderGridView(filtered, "Mais Vendidos");
+    }
+
+    function renderGridView(filteredList, title) {
+        const container = document.getElementById('modelSectionsWrapper');
+        if(!container) return;
+
+        container.innerHTML = `
+        <div style="max-width:1200px; margin: 30px auto 15px; padding: 0 4%; display:flex; justify-content:space-between; align-items:center;">
+            <h2 class="model-title">${title}</h2>
+            <span class="see-all-link" onclick="reloadHome()"><i class="fas fa-arrow-left"></i> Voltar à página inicial</span>
+        </div>
+        <div class="grid">
+            ${filteredList.length > 0 ? filteredList.map(p => `
+                <div class="p-card" onclick="openProductPage('${p.id}')">
+                    <div class="p-card-img-box">
+                        ${getTagHTML(p.tag)}
+                        <img src="${p.img}" alt="${p.name}" loading="lazy">
+                    </div>
+                    <div style="padding:14px; flex-grow:1; display:flex; flex-direction:column; justify-content:space-between;">
+                        <div>
+                            <p style="font-weight:700; font-size:0.78rem; height:32px; overflow:hidden; text-transform:uppercase; color:var(--text-main);">${p.name}</p>
+                            <p style="font-weight:900; font-size:1rem; margin:6px 0 12px; color:var(--text-main)">R$ ${Number(p.price).toLocaleString('pt-br', {minimumFractionDigits:2})}</p>
+                        </div>
+                        <button class="btn-card-action" onclick="event.stopPropagation(); openProductPage('${p.id}')">
+                            <i class="fas fa-eye"></i> Ver Detalhes
+                        </button>
+                    </div>
+                </div>
+            `).join('') : '<p style="grid-column: 1/-1; text-align:center; padding: 40px; color:#666; font-weight:700;">Nenhum produto encontrado nesta categoria.</p>'}
+        </div>`;
+        window.scrollTo({ top: 400, behavior: 'smooth' });
+    }
+
+    function filterByModel(term) {
+        document.getElementById('productPage').style.display = 'none';
+        let filtered = [];
+        if(term === 'ALL') {
+            organizeByModels(allProducts);
+            return;
+        } else if(term === 'OUTROS') {
+            let assignedIds = new Set();
+            modelCategories.forEach(cat => {
+                allProducts.filter(p => (p.name && p.name.toUpperCase().includes(cat.key)) || (p.brand && p.brand.toUpperCase().includes(cat.key)))
+                    .forEach(p => assignedIds.add(p.id));
+            });
+            filtered = allProducts.filter(p => !assignedIds.has(p.id));
+        } else {
+            const uppercaseTerm = term.toUpperCase();
+            filtered = allProducts.filter(p => (p.name && p.name.toUpperCase().includes(uppercaseTerm)) || (p.brand && p.brand.toUpperCase().includes(uppercaseTerm)));
         }
-
-        const otherBrands = [...new Set(cleanList.map(p => p.brandClean))].filter(b => !['NIKE','MIZUNO','ADIDAS','PUMA','NEW BALANCE'].includes(b)).sort();
-        
-        ['ADIDAS','PUMA','NEW BALANCE'].forEach(brandName => {
-            const bProducts = cleanList.filter(p => p.brandClean === brandName);
-            if(bProducts.length > 0) othersWrapper.innerHTML += `<h2 class="brand-title">${brandName}</h2><div class="grid">${bProducts.map(p => card(p)).join('')}</div>`;
-        });
-
-        otherBrands.forEach(brand => {
-            if(!brand) return;
-            const brandProducts = cleanList.filter(p => p.brandClean === brand);
-            othersWrapper.innerHTML += `<h2 class="brand-title">${brand}</h2><div class="grid">${brandProducts.map(p => card(p)).join('')}</div>`;
-        });
-
-        setTimeout(handleScrollAnimations, 50);
-    }
-
-    function card(p) {
-    return `
-    <div class="p-card" onclick="openProductPage('${p.id}')">
-        <div class="p-card-img-box">
-            ${getTagHTML(p.tag)}
-            <img src="${p.img}" alt="${p.name}" loading="lazy">
-        </div>
-        <div style="padding:10px; display:flex; flex-direction:column; justify-content:space-between; flex-grow:1;">
-            <div>
-                <p style="font-weight:700; font-size:0.8rem; height:34px; overflow:hidden; text-transform:uppercase; color:var(--text-main); line-height:1.2;">${p.name}</p>
-                <p style="font-weight:900; font-size:1rem; margin-top:6px; color:var(--text-main)">R$ ${Number(p.price).toLocaleString('pt-br', {minimumFractionDigits:2})}</p>
-            </div>
-            <button onclick="copyProductLink('${p.id}', event)" style="margin-top:10px; width:100%; padding:8px; background:var(--bg-site); border:1px solid var(--border-color); font-weight:700; font-size:0.75rem; cursor:pointer; text-transform:uppercase; display:flex; align-items:center; justify-content:center; gap:6px; color:var(--text-main);">
-                <i class="fas fa-link"></i> Copiar Link
-            </button>
-        </div>
-    </div>`;
-}
-
-    function renderDynamicFilters() {
-        const container = document.getElementById('dynamicBrands');
-        const brands = [...new Set(allProducts.map(p => p.brand ? p.brand.trim().toUpperCase() : ''))].filter(b => b && !['NIKE','MIZUNO','ADIDAS','PUMA','NEW BALANCE'].includes(b)).sort();
-        container.innerHTML = brands.map(b => `<p onclick="filterBy('${b}')" style="cursor:pointer; font-weight:700;">${b}</p>`).join('');
-    }
-
-    function filterBy(brand) {
-        if(brand === 'ALL') organizeGrid(allProducts);
-        else organizeGrid(allProducts.filter(p => p.brand && p.brand.trim().toUpperCase() === brand));
+        renderGridView(filtered, "Filtro: " + term);
         closeAllSidebars();
-        closeAllPages();
     }
 
     function filterByKeyword(term) {
-        const uppercaseTerm = term.toUpperCase();
-        document.querySelectorAll('.model-chip').forEach(chip => {
-            if(chip.innerText.toUpperCase().includes(uppercaseTerm) && uppercaseTerm !== '') {
-                chip.classList.add('active');
-            } else if (uppercaseTerm === '' && chip.innerText.toUpperCase().includes('TODOS')) {
-                chip.classList.add('active');
-            } else {
-                chip.classList.remove('active');
-            }
-        });
-
-        if(!uppercaseTerm) {
-            organizeGrid(allProducts);
-        } else {
-            const filtered = allProducts.filter(p => 
-                (p.name && p.name.toUpperCase().includes(uppercaseTerm)) || 
-                (p.brand && p.brand.toUpperCase().includes(uppercaseTerm))
-            );
-            organizeGrid(filtered);
-        }
-        closeAllPages();
-    }
-
-    function openAboutPage() {
-        closeAllSidebars();
-        document.getElementById('storefrontView').style.display = 'none';
-        document.getElementById('productPage').style.display = 'none';
-        document.getElementById('mainFooter').style.display = 'none';
-        document.getElementById('aboutPage').style.display = 'block';
-        window.scrollTo(0, 0);
-    }
-
-    function closeAllPages() {
-        document.getElementById('aboutPage').style.display = 'none';
-        document.getElementById('productPage').style.display = 'none';
-        document.getElementById('storefrontView').style.display = 'block';
-        document.getElementById('mainFooter').style.display = 'block';
-    }
-
-    function renderRelatedProducts(currentProduct) {
-        const container = document.getElementById('relatedProductsGrid');
-        if(!container) return;
-
-        let related = allProducts.filter(p => p.id !== currentProduct.id);
-        let sameBrand = related.filter(p => p.brand && currentProduct.brand && p.brand.trim().toUpperCase() === currentProduct.brand.trim().toUpperCase());
-        
-        let displayList = [];
-        if(sameBrand.length >= 4) {
-            displayList = sameBrand.sort(() => 0.5 - Math.random()).slice(0, 4);
-        } else {
-            let remaining = related.filter(p => !sameBrand.includes(p)).sort(() => 0.5 - Math.random());
-            displayList = [...sameBrand, ...remaining].slice(0, 4);
-        }
-
-        container.innerHTML = displayList.map(p => card(p)).join('');
+        filterByModel(term);
     }
 
     function openProductPage(id) {
         selectedProduct = allProducts.find(p => p.id === id);
         if(!selectedProduct) return;
-        
-        lastScrollPosition = window.scrollY;
         
         const mainImg = document.getElementById('modalImg');
         mainImg.src = selectedProduct.img;
@@ -1706,7 +813,6 @@
         const wrapper = document.getElementById('modalImgWrapper');
         const oldTag = wrapper.querySelector('.product-tag');
         if (oldTag) oldTag.remove();
-        
         if (selectedProduct.tag && selectedProduct.tag !== 'nenhuma') {
             wrapper.insertAdjacentHTML('afterbegin', getTagHTML(selectedProduct.tag));
         }
@@ -1714,28 +820,21 @@
         const btnBuy = document.getElementById('btnAddToCart');
         if (isProductEsgotado(selectedProduct)) {
             btnBuy.innerText = 'Produto Esgotado';
-            btnBuy.setAttribute('disabled', 'true');
             btnBuy.disabled = true;
         } else {
             btnBuy.innerText = 'Adicionar ao Carrinho';
-            btnBuy.removeAttribute('disabled');
             btnBuy.disabled = false;
         }
         
         document.getElementById('modalName').innerText = selectedProduct.name;
         document.getElementById('modalPrice').innerText = "R$ " + Number(selectedProduct.price).toLocaleString('pt-br', {minimumFractionDigits:2});
         
-        // --- CARREGAMENTO DINÂMICO DOS TAMANHOS ---
         const sizesContainer = document.getElementById('sizes');
         if (sizesContainer) {
             sizesContainer.innerHTML = '';
-            selectedSize = null; // Reseta seleção anterior
-
-            // Pega os tamanhos salvos no Firebase; se não houver, usa o padrão (38 ao 43)
+            selectedSize = null;
             const tamanhosRaw = selectedProduct.tamanhos || "38, 39, 40, 41, 42, 43";
-            const listaTamanhos = tamanhosRaw.split(',').map(s => s.trim()).filter(s => s !== "");
-
-            listaTamanhos.forEach(tamanho => {
+            tamanhosRaw.split(',').map(s => s.trim()).filter(s => s !== "").forEach(tamanho => {
                 const btn = document.createElement('div');
                 btn.className = 'size-btn';
                 btn.innerText = tamanho;
@@ -1746,47 +845,23 @@
 
         const thumbList = document.getElementById('thumbList');
         thumbList.innerHTML = '';
-        
-        const photoKeys = ['img', 'img2', 'img3', 'img4', 'img5'];
-        let validPhotos = [];
-        
-        photoKeys.forEach(key => {
+        ['img', 'img2', 'img3', 'img4', 'img5'].forEach(key => {
             if(selectedProduct[key] && selectedProduct[key].trim() !== "") {
-                validPhotos.push(selectedProduct[key]);
+                const isActive = selectedProduct[key] === selectedProduct.img ? 'active' : '';
+                thumbList.innerHTML += `<img src="${selectedProduct[key]}" class="thumb-img ${isActive}" onclick="changeProductPhoto(this, '${selectedProduct[key]}')">`;
             }
         });
-        
-        if(validPhotos.length > 1) {
-            validPhotos.forEach((photoUrl, index) => {
-                const isActive = index === 0 ? 'active' : '';
-                thumbList.innerHTML += `<img src="${photoUrl}" class="thumb-img ${isActive}" onclick="changeProductPhoto(this, '${photoUrl}')">`;
-            });
-        }
 
         renderRelatedProducts(selectedProduct);
         
-        document.getElementById('aboutPage').style.display = 'none';
-        document.getElementById('storefrontView').style.display = 'none';
-        document.getElementById('mainFooter').style.display = 'none';
         document.getElementById('productPage').style.display = 'block';
-        
-        const productModal = document.getElementById('productPage');
-        productModal.scrollTop = 0;
         window.scrollTo(0, 0);
-
-        setTimeout(handleScrollAnimations, 50);
+        document.getElementById('productPage').scrollTo(0, 0);
     }
 
     function closeProductPage() { 
         document.getElementById('productPage').style.display = 'none'; 
-        document.getElementById('storefrontView').style.display = 'block';
-        document.getElementById('mainFooter').style.display = 'block';
-        selectedSize = null; 
-        document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
-        document.querySelectorAll('.info-accordion').forEach(a => { a.classList.remove('active'); a.querySelector('.accordion-content').style.maxHeight = null; });
-        
-        window.scrollTo(0, lastScrollPosition);
-        setTimeout(handleScrollAnimations, 50);
+        selectedSize = null;
     }
 
     function changeProductPhoto(element, url) {
@@ -1795,12 +870,14 @@
         element.classList.add('active');
     }
     
-    function selectSize(btn) { document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); selectedSize = btn.innerText; }
+    function selectSize(btn) { 
+        document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected')); 
+        btn.classList.add('selected'); 
+        selectedSize = btn.innerText; 
+    }
 
     function confirmCart() {
-        if(selectedProduct && isProductEsgotado(selectedProduct)) {
-            return alert("Este produto está esgotado e não pode ser adicionado ao carrinho!");
-        }
+        if(selectedProduct && isProductEsgotado(selectedProduct)) return alert("Este produto está esgotado!");
         if(!selectedSize) return alert("Selecione o tamanho!");
         cart.push({...selectedProduct, size: selectedSize, cartId: Date.now()});
         updateCart();
@@ -1812,12 +889,12 @@
         document.getElementById('cartCount').innerText = cart.length;
         const div = document.getElementById('cartItems');
         div.innerHTML = cart.map((item, i) => `
-            <div style="display:flex; gap:12px; margin-bottom:15px; background:var(--bg-site); padding:12px; border: 1px solid var(--border-color); transition: var(--transition);">
-                <img src="${item.img}" style="width:55px; height:55px; object-fit:cover;">
+            <div style="display:flex; gap:12px; margin-bottom:15px; background:var(--bg-site); padding:12px; border: 1px solid var(--border-color); border-radius:12px;">
+                <img src="${item.img}" style="width:55px; height:55px; object-fit:cover; border-radius:8px;">
                 <div style="flex:1">
-                    <p style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--text-main);">${item.name}</p>
+                    <p style="font-size:0.75rem; font-weight:700; text-transform:uppercase;">${item.name}</p>
                     <p style="font-size:0.65rem; margin-top:2px; font-weight:700; opacity:0.6;">TAM: ${item.size}</p>
-                    <p style="font-weight:900; font-size:0.85rem; margin-top:4px; color:var(--text-main)">R$ ${item.price}</p>
+                    <p style="font-weight:900; font-size:0.85rem; margin-top:4px;">R$ ${item.price}</p>
                     <span style="font-size:0.7rem; color:#e53935; cursor:pointer; font-weight:700;" onclick="removeFromCart(${i})"><i class="fas fa-trash"></i> Remover</span>
                 </div>
             </div>`).join('');
@@ -1828,21 +905,63 @@
     function removeFromCart(index) { cart.splice(index, 1); updateCart(); }
 
     function sendToWhatsApp() {
-        if(!cart.length) return;
+        if(!cart.length) return alert("Seu carrinho está vazio!");
         let msg = "🛒 *NOVO PEDIDO ÁREA 037*\n\n";
-        cart.forEach(i => msg += `• ${i.name} (${i.size}) - R$ ${i.price}\n`);
+        cart.forEach(i => msg += `• ${i.name} (Tam: ${i.size}) - R$ ${i.price}\n`);
         msg += `\n*TOTAL: ${document.getElementById('cartTotal').innerText}*`;
         window.open(`https://wa.me/5537999393098?text=${encodeURIComponent(msg)}`);
+    }
+
+    function renderRelatedProducts(currentProduct) {
+        const container = document.getElementById('relatedProductsGrid');
+        if(!container) return;
+        let related = allProducts.filter(p => p.id !== currentProduct.id).sort(() => 0.5 - Math.random()).slice(0, 4);
+        container.innerHTML = related.map(p => `
+            <div class="p-card" onclick="openProductPage('${p.id}')">
+                <div class="p-card-img-box">
+                    ${getTagHTML(p.tag)}
+                    <img src="${p.img}" alt="${p.name}" loading="lazy">
+                </div>
+                <div style="padding:14px; flex-grow:1; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div>
+                        <p style="font-weight:700; font-size:0.78rem; height:32px; overflow:hidden; text-transform:uppercase;">${p.name}</p>
+                        <p style="font-weight:900; font-size:1rem; margin:6px 0 12px;">R$ ${Number(p.price).toLocaleString('pt-br', {minimumFractionDigits:2})}</p>
+                    </div>
+                    <button class="btn-card-action" onclick="event.stopPropagation(); openProductPage('${p.id}')">
+                        <i class="fas fa-eye"></i> Ver Detalhes
+                    </button>
+                </div>
+            </div>`).join('');
     }
 
     function toggleAccordion(header) {
         const accordion = header.parentElement;
         const content = accordion.querySelector('.accordion-content');
         accordion.classList.toggle('active');
-        if (accordion.classList.contains('active')) {
-            content.style.maxHeight = content.scrollHeight + "px";
-        } else {
-            content.style.maxHeight = null;
+        content.style.maxHeight = accordion.classList.contains('active') ? content.scrollHeight + "px" : null;
+    }
+
+    function realTimeSearch() {
+        const term = document.getElementById('searchInput').value.toUpperCase();
+        if(!term) {
+            organizeByModels(allProducts);
+            return;
+        }
+        const filtered = allProducts.filter(p => p.name.toUpperCase().includes(term) || (p.brand && p.brand.toUpperCase().includes(term)));
+        renderGridView(filtered, `Resultados para: "${term}"`);
+    }
+
+    let toastTimeout;
+    function copyProductLink(productId) {
+        const link = window.location.origin + window.location.pathname + '?p=' + productId;
+        const toast = document.getElementById('copyToast');
+        if (toast) {
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => { toast.classList.remove('show'); }, 2500);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(link);
         }
     }
 
@@ -1850,9 +969,9 @@
         const sb = document.getElementById(id);
         const overlay = document.getElementById('sidebarOverlay');
         if(sb) {
-            const isActive = sb.classList.contains('active');
+            const willOpen = !sb.classList.contains('active');
             closeAllSidebars();
-            if(!isActive) {
+            if(willOpen) {
                 sb.classList.add('active');
                 if(overlay) overlay.classList.add('active');
             }
@@ -1864,143 +983,10 @@
         const overlay = document.getElementById('sidebarOverlay');
         if(overlay) overlay.classList.remove('active');
     }
-    
-    function toggleTheme() { 
-        document.body.classList.toggle('dark-mode'); 
-        const icon = document.getElementById('themeIcon');
-        if(document.body.classList.contains('dark-mode')) {
-            icon.className = 'fas fa-sun icon-btn';
-        } else {
-            icon.className = 'fas fa-moon icon-btn';
-        }
+
+    function closeAllPages() {
+        reloadHome();
     }
-
-    function realTimeSearch() {
-        const term = document.getElementById('searchInput').value.toUpperCase();
-        const filtered = allProducts.filter(p => p.name.toUpperCase().includes(term) || (p.brand && p.brand.toUpperCase().includes(term)));
-        organizeGrid(filtered);
-    }
-
-    let slide = 0;
-    function goToSlide(index) {
-        slide = index;
-        const t = document.getElementById('track');
-        if(t) t.style.transform = `translateX(-${slide * 100}%)`;
-        
-        document.querySelectorAll('.dot').forEach((dot, i) => {
-            if(i === slide) dot.classList.add('active');
-            else dot.classList.remove('active');
-        });
-    }
-
-    setInterval(() => {
-        const totalSlides = document.querySelectorAll('.banner-item').length;
-        if(totalSlides > 0) {
-            slide = (slide + 1) % totalSlides;
-            goToSlide(slide);
-        }
-    }, 5000);
-
-    function handleScrollAnimations() {
-        const triggerBottom = window.innerHeight * 0.92;
-
-        const cards = document.querySelectorAll('.p-card');
-        cards.forEach(card => {
-            const cardTop = card.getBoundingClientRect().top;
-            if (cardTop < triggerBottom) {
-                card.classList.add('scroll-reveal');
-            }
-        });
-
-        const animElements = document.querySelectorAll('.brand-title');
-        animElements.forEach(el => {
-            const elTop = el.getBoundingClientRect().top;
-            if (elTop < triggerBottom) {
-                el.classList.add('scroll-reveal');
-            }
-        });
-
-        const backBtn = document.getElementById('backToTop');
-        if(window.scrollY > 400 || (document.getElementById('productPage').style.display === 'block' && document.getElementById('productPage').scrollTop > 400)) {
-            backBtn.classList.add('visible');
-        } else {
-            backBtn.classList.remove('visible');
-        }
-    }
-
-    function scrollToTop() {
-        if(document.getElementById('productPage').style.display === 'block') {
-            document.getElementById('productPage').scrollTo({ top: 0, behavior: 'smooth' });
-        } else if(document.getElementById('aboutPage').style.display === 'block') {
-            document.getElementById('aboutPage').scrollTo({ top: 0, behavior: 'smooth' });
-        } else {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    }
-    
-    window.addEventListener('scroll', handleScrollAnimations);
-    document.getElementById('productPage').addEventListener('scroll', handleScrollAnimations);
-
-    let toastTimeout;
-
-function copyProductLink(productId, event) {
-    if (event) {
-        event.stopPropagation(); // Evita abrir a página do produto ao clicar no botão do card
-    }
-    
-    // Gera a URL com a chave ?p=ID
-    const link = window.location.origin + window.location.pathname + '?p=' + productId;
-
-    // Função interna para exibir o pop-up personalizado
-    const showToast = () => {
-        const toast = document.getElementById('copyToast');
-        if (!toast) return;
-
-        toast.classList.add('show');
-
-        // Limpa o tempo anterior para caso o usuário clique várias vezes rapidamente
-        clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-            toast.classList.remove('show');
-        }, 2500);
-    };
-
-    // Copia o link para a área de transferência
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(link).then(() => {
-            showToast();
-        }).catch(() => {
-            fallbackCopy(link, showToast);
-        });
-    } else {
-        fallbackCopy(link, showToast);
-    }
-}
-
-// Fallback para navegadores mais antigos
-function fallbackCopy(text, callback) {
-    const tempInput = document.createElement('input');
-    tempInput.value = text;
-    document.body.appendChild(tempInput);
-    tempInput.select();
-    document.execCommand('copy');
-    document.body.removeChild(tempInput);
-    if (callback) callback();
-}
-// Função para controlar a rolagem pelas setas no Carrossel de Roupas
-function scrollCarroselTenis(direcao) {
-    const track = document.getElementById('trackTenis');
-    if (track) {
-        const slide = track.querySelector('.carousel-slide-shoes');
-        if (slide) {
-            const slideWidth = slide.offsetWidth + 20; // Largura + gap
-            track.scrollBy({
-                left: direcao * slideWidth,
-                behavior: 'smooth'
-            });
-        }
-    }
-}
 </script>
 </body>
 </html>
