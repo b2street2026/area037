@@ -22,7 +22,7 @@
         }
         
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
-        html, body { scroll-behavior: smooth; width: 100%; overflow-x: hidden; }
+        html, body { scroll-behavior: smooth; width: 100%; max-width: 100vw; overflow-x: hidden; }
         body { background: var(--bg-site); color: var(--text-main); min-height: 100vh; position: relative; }
         
         /* Splash Screen */
@@ -58,21 +58,26 @@
             justify-content: space-between; padding: 0 4%; z-index: 1000; 
             border-bottom: 1px solid var(--border-color); 
             box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            box-sizing: border-box;
         }
 
         .header-left, .header-right { display: flex; align-items: center; gap: 14px; }
 
-        .nav-links { display: none; gap: 25px; list-style: none; }
+        /* Links do Header visíveis em todas as telas */
+        .nav-links { display: flex; gap: 18px; list-style: none; }
         .nav-links a {
-            color: var(--text-main); text-decoration: none; font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; transition: var(--transition); cursor: pointer;
+            color: var(--text-main); text-decoration: none; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; transition: var(--transition); cursor: pointer; white-space: nowrap;
         }
         .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-        @media(min-width: 992px) { .nav-links { display: flex; align-items: center; } }
+        @media(min-width: 992px) { 
+            .nav-links { gap: 25px; }
+            .nav-links a { font-size: 0.85rem; }
+        }
 
         .header-search {
-            display: none; align-items: center; background: #f0f0f4; border: 1px solid var(--border-color); padding: 8px 15px; border-radius: 20px; width: 220px;
+            display: none; align-items: center; background: #f0f0f4; border: 1px solid var(--border-color); padding: 8px 15px; border-radius: 20px; width: 180px;
         }
-        @media(min-width: 768px) { .header-search { display: flex; } }
+        @media(min-width: 992px) { .header-search { display: flex; width: 240px; } }
         .header-search input { background: transparent; border: none; color: #111; font-size: 0.8rem; outline: none; width: 100%; }
         .header-search input::placeholder { color: #888; }
         .header-search i { color: #888; font-size: 0.85rem; }
@@ -86,6 +91,7 @@
             margin: 0 0 25px 0;
             padding: 0;
             overflow: hidden;
+            box-sizing: border-box;
         }
         .hero-banner-box {
             position: relative;
@@ -104,14 +110,16 @@
         }
         @media(max-width: 768px) {
             .hero-banner-box img {
-                height: 170px;
-                aspect-ratio: auto;
+                height: auto;
+                max-height: 200px;
+                aspect-ratio: 1600 / 533;
             }
         }
 
         /* Vantagens Bar */
         .features-bar {
             display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border-color); max-width: 1200px; margin: 20px auto 0; width: 92%; background-color: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            box-sizing: border-box;
         }
         @media(min-width: 768px) { .features-bar { grid-template-columns: repeat(4, 1fr); width: 100%; padding: 0 4%; background: transparent; gap: 15px; } }
         .feature-item { background: var(--bg-card); padding: 15px; display: flex; align-items: center; gap: 12px; }
@@ -120,13 +128,20 @@
         .feature-item h5 { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: #111; line-height: 1.2; }
         .feature-item p { font-size: 0.62rem; color: var(--text-muted); margin-top: 2px; }
 
-        /* Categorias Visuais */
-        .categories-section { max-width: 1200px; margin: 30px auto 10px; padding: 0 4%; }
-        .categories-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
-        @media(min-width: 768px) { .categories-grid { grid-template-columns: repeat(5, 1fr); gap: 15px; } }
-        .category-card {
-            position: relative; height: 100px; background: #ffffff; border: 1px solid var(--border-color); overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        /* Categorias Visuais em Carrossel no Mobile / Grid no Desktop */
+        .categories-section { max-width: 1200px; margin: 30px auto 10px; padding: 0 4%; width: 100%; box-sizing: border-box; }
+        .categories-track { 
+            display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; padding: 5px 2px 10px; scrollbar-width: none; width: 100%;
         }
+        .categories-track::-webkit-scrollbar { display: none; }
+        @media(min-width: 768px) { 
+            .categories-track { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; overflow-x: visible; } 
+        }
+
+        .category-card {
+            position: relative; flex: 0 0 130px; height: 105px; background: #ffffff; border: 1px solid var(--border-color); overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); scroll-snap-align: start;
+        }
+        @media(min-width: 768px) { .category-card { flex: none; height: 110px; } }
         .category-card img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); opacity: 0.9; }
         .category-card:hover img { transform: scale(1.08); opacity: 1; }
         .category-card:hover { border-color: var(--accent); }
@@ -135,7 +150,7 @@
         }
 
         /* Títulos de Seção de Modelos */
-        .model-section-container { max-width: 1200px; margin: 35px auto 15px; padding: 0 4%; width: 100%; }
+        .model-section-container { max-width: 1200px; margin: 35px auto 15px; padding: 0 4%; width: 100%; box-sizing: border-box; }
         .model-header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; }
         .model-title { 
             font-size: 1.1rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 10px; color: var(--text-main);
@@ -160,7 +175,7 @@
 
         /* Grid Padrão (quando clica em Ver Mais) */
         .grid { 
-            display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 1200px; margin: 0 auto; padding: 0 4% 20px; width: 100%;
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 1200px; margin: 0 auto; padding: 0 4% 20px; width: 100%; box-sizing: border-box;
         }
         @media(min-width: 768px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
         
@@ -193,7 +208,7 @@
         .btn-card-action:hover { background: var(--accent); color: #000; }
 
         /* Banners específicos de seções */
-        .section-banner-container { max-width: 1200px; margin: 20px auto; padding: 0 4%; width: 100%; }
+        .section-banner-container { max-width: 1200px; margin: 20px auto; padding: 0 4%; width: 100%; box-sizing: border-box; }
         .section-banner-card { position: relative; overflow: hidden; border: 1px solid var(--border-color); background: #000; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.05); cursor: pointer; }
         @media(min-width: 768px) { .section-banner-card { border-radius: 16px; } }
         .section-banner-card img { width: 100%; height: auto; max-height: 350px; object-fit: cover; display: block; }
@@ -204,6 +219,7 @@
             background: var(--bg-card); z-index: 5000; box-shadow: -10px 0 40px rgba(0,0,0,0.15); 
             transition: var(--transition); padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
             border-left: 1px solid var(--border-color); border-top-left-radius: 20px; border-bottom-left-radius: 20px;
+            box-sizing: border-box;
         }
         .sidebar.active { right: 0 !important; }
         
@@ -227,7 +243,7 @@
         .model-submenu span { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); cursor: pointer; text-transform: uppercase; transition: var(--transition); }
         .model-submenu span:hover { color: var(--accent); }
 
-        /* PÁGINA DO PRODUTO (INDIVIDUAL) - CORRIGIDA CONTRA ESTOURO NO MOBILE */
+        /* PÁGINA DO PRODUTO (INDIVIDUAL) */
         #productPage { 
             position: fixed; inset: 0; background: var(--bg-site); z-index: 2000; display: none; overflow-y: auto; padding: 20px 0; -webkit-overflow-scrolling: touch; width: 100%; max-width: 100vw; box-sizing: border-box;
         }
@@ -283,8 +299,9 @@
         /* Rodapé */
         footer {
             background: #111113; color: #ffffff; padding: 40px 5% 25px; border-top: 4px solid var(--accent); margin-top: 40px; border-top-left-radius: 20px; border-top-right-radius: 20px;
+            box-sizing: border-box; width: 100%;
         }
-        .footer-container { max-width: 1200px; margin: 0 auto; }
+        .footer-container { max-width: 1200px; margin: 0 auto; box-sizing: border-box; }
         .footer-grid { display: grid; grid-template-columns: 1fr; gap: 25px; margin-bottom: 30px; }
         @media(min-width: 768px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; margin-bottom: 40px; } }
         .footer-bottom { border-top: 1px solid #222; padding-top: 20px; display: flex; flex-direction: column; gap: 12px; text-align: center; font-size: 0.75rem; color: #a1a1aa; }
@@ -317,7 +334,7 @@
     <span><i class="fas fa-shield-alt"></i> Compra 100% segura</span>
 </div>
 
-<!-- HEADER PRINCIPAL -->
+<!-- HEADER PRINCIPAL COM BOTÕES RESTABELECIDOS -->
 <header>
     <div class="header-left">
         <i class="fas fa-bars icon-btn" onclick="toggleSidebar('filterSide')"></i>
@@ -383,28 +400,28 @@
     </div>
 </div>
 
-<!-- SEÇÃO DE CATEGORIAS -->
+<!-- SEÇÃO DE CATEGORIAS (EM LINHA COM SCROLL NO MOBILE) -->
 <div class="categories-section">
     <h2 class="model-title" style="margin-bottom: 12px;">Categorias</h2>
-    <div class="categories-grid">
+    <div class="categories-track">
         <div class="category-card" onclick="filterByKeyword('TN')">
-            <img src="tn.png" alt="TN">
+            <img src="tn.png" alt="TN" loading="lazy">
             <span>TN</span>
         </div>
         <div class="category-card" onclick="filterByKeyword('AIR MAX')">
-            <img src="airmax95.png" alt="Air Max 95">
+            <img src="airmax95.png" alt="Air Max 95" loading="lazy">
             <span>Air Max 95</span>
         </div>
         <div class="category-card" onclick="filterByKeyword('NEW BALANCE')">
-            <img src="puma180.png" alt="New Balance">
+            <img src="puma180.png" alt="New Balance" loading="lazy">
             <span>New Balance</span>
         </div>
         <div class="category-card" onclick="filterByKeyword('AIR FORCE')">
-            <img src="airforce.png" alt="Air Force">
+            <img src="airforce.png" alt="Air Force" loading="lazy">
             <span>Air Force</span>
         </div>
         <div class="category-card" onclick="filterByKeyword('SHOX')">
-            <img src="shox.png" alt="Nike Shox">
+            <img src="shox.png" alt="Nike Shox" loading="lazy">
             <span>Nike Shox</span>
         </div>
     </div>
