@@ -2,7 +2,7 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Área 037 | Streetwear Premium</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -22,8 +22,8 @@
         }
         
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
-        html { scroll-behavior: smooth; }
-        body { background: var(--bg-site); color: var(--text-main); overflow-x: hidden; min-height: 100vh; }
+        html, body { scroll-behavior: smooth; width: 100%; overflow-x: hidden; }
+        body { background: var(--bg-site); color: var(--text-main); min-height: 100vh; position: relative; }
         
         /* Splash Screen */
         #splashScreen {
@@ -60,7 +60,7 @@
             box-shadow: 0 4px 20px rgba(0,0,0,0.03);
         }
 
-        .header-left, .header-right { display: flex; align-items: center; gap: 18px; }
+        .header-left, .header-right { display: flex; align-items: center; gap: 14px; }
 
         .nav-links { display: none; gap: 25px; list-style: none; }
         .nav-links a {
@@ -70,8 +70,9 @@
         @media(min-width: 992px) { .nav-links { display: flex; align-items: center; } }
 
         .header-search {
-            display: flex; align-items: center; background: #f0f0f4; border: 1px solid var(--border-color); padding: 8px 15px; border-radius: 20px; width: 240px;
+            display: none; align-items: center; background: #f0f0f4; border: 1px solid var(--border-color); padding: 8px 15px; border-radius: 20px; width: 220px;
         }
+        @media(min-width: 768px) { .header-search { display: flex; } }
         .header-search input { background: transparent; border: none; color: #111; font-size: 0.8rem; outline: none; width: 100%; }
         .header-search input::placeholder { color: #888; }
         .header-search i { color: #888; font-size: 0.85rem; }
@@ -84,6 +85,7 @@
             width: 100%;
             margin: 0 0 25px 0;
             padding: 0;
+            overflow: hidden;
         }
         .hero-banner-box {
             position: relative;
@@ -102,78 +104,82 @@
         }
         @media(max-width: 768px) {
             .hero-banner-box img {
-                height: 180px;
+                height: 170px;
                 aspect-ratio: auto;
             }
         }
 
         /* Vantagens Bar */
         .features-bar {
-            display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border-color); max-width: 1200px; margin: 20px auto 0; background-color: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border-color); max-width: 1200px; margin: 20px auto 0; width: 92%; background-color: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.03);
         }
-        @media(min-width: 768px) { .features-bar { grid-template-columns: repeat(4, 1fr); } }
-        .feature-item { background: var(--bg-card); padding: 18px 20px; display: flex; align-items: center; gap: 15px; }
-        .feature-item i { font-size: 1.5rem; color: var(--accent); }
-        .feature-item h5 { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #111; line-height: 1.2; }
-        .feature-item p { font-size: 0.65rem; color: var(--text-muted); margin-top: 2px; }
+        @media(min-width: 768px) { .features-bar { grid-template-columns: repeat(4, 1fr); width: 100%; padding: 0 4%; background: transparent; gap: 15px; } }
+        .feature-item { background: var(--bg-card); padding: 15px; display: flex; align-items: center; gap: 12px; }
+        @media(min-width: 768px) { .feature-item { border-radius: 12px; border: 1px solid var(--border-color); } }
+        .feature-item i { font-size: 1.4rem; color: var(--accent); }
+        .feature-item h5 { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: #111; line-height: 1.2; }
+        .feature-item p { font-size: 0.62rem; color: var(--text-muted); margin-top: 2px; }
 
         /* Categorias Visuais */
-        .categories-section { max-width: 1200px; margin: 35px auto 10px; padding: 0 4%; }
-        .categories-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 15px; }
-        @media(min-width: 768px) { .categories-grid { grid-template-columns: repeat(5, 1fr); } }
+        .categories-section { max-width: 1200px; margin: 30px auto 10px; padding: 0 4%; }
+        .categories-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+        @media(min-width: 768px) { .categories-grid { grid-template-columns: repeat(5, 1fr); gap: 15px; } }
         .category-card {
-            position: relative; height: 110px; background: #ffffff; border: 1px solid var(--border-color); overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            position: relative; height: 100px; background: #ffffff; border: 1px solid var(--border-color); overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.04);
         }
         .category-card img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); opacity: 0.9; }
         .category-card:hover img { transform: scale(1.08); opacity: 1; }
         .category-card:hover { border-color: var(--accent); }
         .category-card span {
-            position: absolute; bottom: 8px; left: 10px; font-weight: 900; font-size: 0.8rem; text-transform: uppercase; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.9); letter-spacing: 0.5px; background: rgba(0,0,0,0.5); padding: 2px 8px; border-radius: 6px;
+            position: absolute; bottom: 6px; left: 8px; font-weight: 900; font-size: 0.75rem; text-transform: uppercase; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.9); letter-spacing: 0.5px; background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 6px;
         }
 
         /* Títulos de Seção de Modelos */
-        .model-section-container { max-width: 1200px; margin: 40px auto 15px; padding: 0 4%; }
-        .model-header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; gap: 10px; }
+        .model-section-container { max-width: 1200px; margin: 35px auto 15px; padding: 0 4%; width: 100%; }
+        .model-header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; }
         .model-title { 
-            font-size: 1.25rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 12px; color: var(--text-main);
+            font-size: 1.1rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 10px; color: var(--text-main);
         }
-        .model-title::before { content: ''; display: inline-block; width: 4px; height: 20px; background: var(--accent); border-radius: 2px; flex-shrink: 0; }
-        .see-all-link { font-size: 0.8rem; font-weight: 800; color: var(--text-muted); text-decoration: none; text-transform: uppercase; display: inline-flex; align-items: center; gap: 6px; transition: var(--transition); cursor: pointer; white-space: nowrap; }
+        @media(min-width: 768px) { .model-title { font-size: 1.25rem; } }
+        .model-title::before { content: ''; display: inline-block; width: 4px; height: 18px; background: var(--accent); border-radius: 2px; flex-shrink: 0; }
+        .see-all-link { font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-decoration: none; text-transform: uppercase; display: inline-flex; align-items: center; gap: 4px; transition: var(--transition); cursor: pointer; white-space: nowrap; }
         .see-all-link:hover { color: var(--accent); }
 
         /* Carrossel Horizontal por Modelo */
         .model-carousel-wrapper { position: relative; width: 100%; }
         .model-carousel-track {
-            display: flex; gap: 15px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; padding: 5px 2px 15px; scrollbar-width: none;
+            display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; padding: 5px 2px 10px; scrollbar-width: none; width: 100%;
         }
         .model-carousel-track::-webkit-scrollbar { display: none; }
 
         .model-slide-item {
-            flex: 0 0 46%; scroll-snap-align: start; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: var(--transition); box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            flex: 0 0 44%; max-width: 170px; scroll-snap-align: start; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: var(--transition); box-shadow: 0 4px 15px rgba(0,0,0,0.03);
         }
-        @media(min-width: 768px) { .model-slide-item { flex: 0 0 calc(25% - 12px); } }
+        @media(min-width: 768px) { .model-slide-item { flex: 0 0 calc(25% - 12px); max-width: none; border-radius: 16px; } }
         .model-slide-item:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
 
         /* Grid Padrão (quando clica em Ver Mais) */
         .grid { 
-            display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; max-width: 1200px; margin: 0 auto; padding: 0 4% 20px; 
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 1200px; margin: 0 auto; padding: 0 4% 20px; width: 100%;
         }
         @media(min-width: 768px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
         
         .p-card { 
-            background: var(--bg-card); border: 1px solid var(--border-color); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; position: relative; cursor: pointer; transition: var(--transition); border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            background: var(--bg-card); border: 1px solid var(--border-color); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; position: relative; cursor: pointer; transition: var(--transition); border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.03);
         }
+        @media(min-width: 768px) { .p-card { border-radius: 16px; } }
         .p-card:hover { border-color: var(--accent); transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
         
         .p-card-img-box { 
-            width: 100%; aspect-ratio: 1/1; background: #ffffff; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--border-color); border-top-left-radius: 16px; border-top-right-radius: 16px;
+            width: 100%; aspect-ratio: 1/1; background: #ffffff; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--border-color); border-top-left-radius: 14px; border-top-right-radius: 14px;
         }
+        @media(min-width: 768px) { .p-card-img-box { border-top-left-radius: 16px; border-top-right-radius: 16px; } }
         .p-card-img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
         .p-card:hover .p-card-img-box img { transform: scale(1.06); }
 
         /* Tags Arredondadas */
         .product-tag {
-            position: absolute; top: 10px; left: 10px; padding: 4px 10px; font-size: 0.6rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; z-index: 5; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            position: absolute; top: 8px; left: 8px; padding: 3px 8px; font-size: 0.55rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; z-index: 5; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
         }
         .tag-mais_vendido, .tag-mais_pedido { background: #00e676 !important; color: #000000 !important; }
         .tag-esgotado { background: #d32f2f !important; color: #ffffff !important; }
@@ -181,28 +187,30 @@
 
         /* Botão Card */
         .btn-card-action {
-            width: calc(100% - 20px); margin: 0 10px 12px; background: #111; color: #fff; border: none; padding: 10px; font-weight: 800; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: var(--transition); border-radius: 10px;
+            width: calc(100% - 16px); margin: 0 8px 10px; background: #111; color: #fff; border: none; padding: 8px; font-weight: 800; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; transition: var(--transition); border-radius: 8px;
         }
+        @media(min-width: 768px) { .btn-card-action { width: calc(100% - 20px); margin: 0 10px 12px; padding: 10px; font-size: 0.72rem; border-radius: 10px; } }
         .btn-card-action:hover { background: var(--accent); color: #000; }
 
         /* Banners específicos de seções */
-        .section-banner-container { max-width: 1200px; margin: 25px auto; padding: 0 4%; }
-        .section-banner-card { position: relative; overflow: hidden; border: 1px solid var(--border-color); background: #000; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.05); cursor: pointer; }
-        .section-banner-card img { width: 100%; height: 100%; max-height: 350px; object-fit: cover; display: block; }
+        .section-banner-container { max-width: 1200px; margin: 20px auto; padding: 0 4%; width: 100%; }
+        .section-banner-card { position: relative; overflow: hidden; border: 1px solid var(--border-color); background: #000; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.05); cursor: pointer; }
+        @media(min-width: 768px) { .section-banner-card { border-radius: 16px; } }
+        .section-banner-card img { width: 100%; height: auto; max-height: 350px; object-fit: cover; display: block; }
 
         /* Sidebars Laterais Arredondadas */
         .sidebar { 
-            position: fixed; top: 0; right: -360px; width: 340px; height: 100%; 
+            position: fixed; top: 0; right: -100%; width: 100%; max-width: 320px; height: 100%; 
             background: var(--bg-card); z-index: 5000; box-shadow: -10px 0 40px rgba(0,0,0,0.15); 
-            transition: var(--transition); padding: 30px; display: flex; flex-direction: column; justify-content: space-between;
-            border-left: 1px solid var(--border-color); border-top-left-radius: 24px; border-bottom-left-radius: 24px;
+            transition: var(--transition); padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+            border-left: 1px solid var(--border-color); border-top-left-radius: 20px; border-bottom-left-radius: 20px;
         }
-        .sidebar.active { right: 0; }
+        .sidebar.active { right: 0 !important; }
         
         #filterSide { 
-            top: 0; left: -100%; right: auto; width: 100%; max-width: 340px; height: 100%; 
+            top: 0; left: -100%; right: auto; width: 100%; max-width: 320px; height: 100%; 
             border-left: none; border-right: 1px solid var(--border-color);
-            border-radius: 0 24px 24px 0; overflow-y: auto; justify-content: flex-start;
+            border-radius: 0 20px 20px 0; overflow-y: auto; justify-content: flex-start;
         }
         #filterSide.active { left: 0 !important; }
 
@@ -210,71 +218,81 @@
         .sidebar-overlay.active { opacity: 1; visibility: visible; }
 
         /* Estilos do Menu Lateral Expansível */
-        .brand-menu-item { border-bottom: 1px solid var(--border-color); padding: 12px 0; }
-        .brand-menu-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 800; text-transform: uppercase; font-size: 0.9rem; }
+        .brand-menu-item { border-bottom: 1px solid var(--border-color); padding: 10px 0; }
+        .brand-menu-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 800; text-transform: uppercase; font-size: 0.85rem; }
         .brand-menu-header i { transition: transform 0.3s ease; color: var(--text-muted); }
         .brand-menu-header.active i { transform: rotate(180deg); color: var(--accent); }
-        .model-submenu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding-left: 15px; display: flex; flex-direction: column; gap: 8px; }
-        .brand-menu-item.active .model-submenu { max-height: 600px; padding-top: 10px; }
-        .model-submenu span { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); cursor: pointer; text-transform: uppercase; transition: var(--transition); }
+        .model-submenu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding-left: 12px; display: flex; flex-direction: column; gap: 6px; }
+        .brand-menu-item.active .model-submenu { max-height: 600px; padding-top: 8px; }
+        .model-submenu span { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); cursor: pointer; text-transform: uppercase; transition: var(--transition); }
         .model-submenu span:hover { color: var(--accent); }
 
-        /* PÁGINA DO PRODUTO (INDIVIDUAL) */
+        /* PÁGINA DO PRODUTO (INDIVIDUAL) - CORRIGIDA CONTRA ESTOURO NO MOBILE */
         #productPage { 
-            position: fixed; inset: 0; background: var(--bg-site); z-index: 2000; display: none; overflow-y: auto; padding: 25px 0; -webkit-overflow-scrolling: touch;
+            position: fixed; inset: 0; background: var(--bg-site); z-index: 2000; display: none; overflow-y: auto; padding: 20px 0; -webkit-overflow-scrolling: touch; width: 100%; max-width: 100vw; box-sizing: border-box;
         }
-        .product-page-container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 4%; }
+        .product-page-container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 4%; box-sizing: border-box; overflow-x: hidden; }
         .product-page-content { 
-            background: var(--bg-card); width: 100%; margin: 15px auto 0; display: grid; grid-template-columns: 1fr; border: 1px solid var(--border-color); border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.06); overflow: hidden;
+            background: var(--bg-card); width: 100%; margin: 15px auto 0; display: grid; grid-template-columns: 1fr; border: 1px solid var(--border-color); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.06); overflow: hidden; box-sizing: border-box;
         }
-        @media(min-width: 768px) { .product-page-content { grid-template-columns: 1.1fr 0.9fr; } }
+        @media(min-width: 768px) { 
+            .product-page-content { grid-template-columns: 1.1fr 0.9fr; border-radius: 20px; } 
+            #productPage { padding: 25px 0; }
+        }
 
-        .gallery-container { display: flex; flex-direction: column; gap: 15px; padding: 25px; border-right: 1px solid var(--border-color); }
+        .gallery-container { display: flex; flex-direction: column; gap: 12px; padding: 15px; border-bottom: 1px solid var(--border-color); box-sizing: border-box; width: 100%; max-width: 100%; overflow: hidden; }
+        @media(min-width: 768px) { .gallery-container { padding: 25px; border-bottom: none; border-right: 1px solid var(--border-color); } }
+        
         .main-img-wrapper { 
-            background: #ffffff; display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1/1; border: 1px solid var(--border-color); overflow: hidden; position: relative; border-radius: 14px;
+            background: #ffffff; display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1/1; border: 1px solid var(--border-color); overflow: hidden; position: relative; border-radius: 12px; box-sizing: border-box;
         }
-        .main-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
-        .thumb-list { display: flex; gap: 10px; justify-content: center; overflow-x: auto; padding-top: 5px; }
-        .thumb-img { width: 65px; height: 65px; object-fit: cover; cursor: pointer; border: 2px solid transparent; transition: var(--transition); background: #fff; flex-shrink: 0; border-radius: 8px; }
+        .main-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); display: block; }
+        
+        .thumb-list { display: flex; gap: 8px; justify-content: flex-start; overflow-x: auto; padding-bottom: 4px; width: 100%; max-width: 100%; box-sizing: border-box; }
+        @media(min-width: 768px) { .thumb-list { justify-content: center; } }
+        .thumb-img { width: 55px; height: 55px; object-fit: cover; cursor: pointer; border: 2px solid transparent; transition: var(--transition); background: #fff; flex-shrink: 0; border-radius: 8px; }
         .thumb-img:hover, .thumb-img.active { border-color: var(--accent); transform: translateY(-2px); }
 
-        .product-details-side { padding: 30px 25px; display: flex; flex-direction: column; justify-content: flex-start; }
-        .product-details-side h2 { font-weight: 900; text-transform: uppercase; font-size: 1.4rem; letter-spacing: 0.5px; line-height: 1.3; margin-bottom: 8px; }
-        .product-details-side h3 { margin: 8px 0 18px; color: var(--text-main); font-weight: 900; font-size: 1.6rem; }
+        .product-details-side { padding: 20px 15px; display: flex; flex-direction: column; justify-content: flex-start; box-sizing: border-box; width: 100%; max-width: 100%; overflow: hidden; }
+        @media(min-width: 768px) { .product-details-side { padding: 30px 25px; } }
+        .product-details-side h2 { font-weight: 900; text-transform: uppercase; font-size: 1.15rem; letter-spacing: 0.5px; line-height: 1.3; margin-bottom: 6px; word-break: break-word; }
+        @media(min-width: 768px) { .product-details-side h2 { font-size: 1.4rem; } }
+        .product-details-side h3 { margin: 6px 0 15px; color: var(--text-main); font-weight: 900; font-size: 1.35rem; }
+        @media(min-width: 768px) { .product-details-side h3 { font-size: 1.6rem; } }
 
-        .size-btn { padding: 12px 5px; border: 1px solid var(--border-color); background: var(--bg-site); text-align: center; cursor: pointer; font-weight: 700; font-size: 0.85rem; transition: var(--transition); color: var(--text-main); border-radius: 10px; }
+        .size-btn { padding: 10px 4px; border: 1px solid var(--border-color); background: var(--bg-site); text-align: center; cursor: pointer; font-weight: 700; font-size: 0.8rem; transition: var(--transition); color: var(--text-main); border-radius: 8px; }
         .size-btn:hover { border-color: var(--text-main); transform: translateY(-2px); }
         .size-btn.selected { background: var(--primary); color: #fff !important; border-color: var(--primary); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
         
-        .btn-buy-modal { width: 100%; padding: 16px; background: var(--accent); color: #000; border: none; font-weight: 900; cursor: pointer; margin-top: 20px; text-transform: uppercase; letter-spacing: 1px; transition: var(--transition); text-align: center; font-size: 0.95rem; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,230,118,0.3); }
+        .btn-buy-modal { width: 100%; padding: 14px; background: var(--accent); color: #000; border: none; font-weight: 900; cursor: pointer; margin-top: 15px; text-transform: uppercase; letter-spacing: 1px; transition: var(--transition); text-align: center; font-size: 0.9rem; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,230,118,0.3); }
         .btn-buy-modal:hover { background: var(--accent-hover); transform: translateY(-2px); }
         .btn-buy-modal:disabled { background: #d32f2f !important; color: #ffffff !important; cursor: not-allowed; opacity: 0.9; }
 
-        .info-accordion { margin-top: 15px; border: 1px solid var(--border-color); overflow: hidden; background: var(--bg-card); transition: var(--transition); border-radius: 12px; }
-        .accordion-header { padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.5px; text-transform: uppercase; }
-        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding: 0 20px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
-        .info-accordion.active .accordion-content { padding: 15px 20px; max-height: 200px; }
+        .info-accordion { margin-top: 12px; border: 1px solid var(--border-color); overflow: hidden; background: var(--bg-card); transition: var(--transition); border-radius: 10px; }
+        .accordion-header { padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; font-size: 0.75rem; letter-spacing: 0.5px; text-transform: uppercase; }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding: 0 15px; font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+        .info-accordion.active .accordion-content { padding: 12px 15px; max-height: 200px; }
 
         /* Floating WhatsApp */
         .wa-float { 
-            position: fixed; bottom: 25px; left: 25px; background: #25d366; color: white; width: 55px; height: 55px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; z-index: 999; text-decoration: none; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); transition: var(--transition); 
+            position: fixed; bottom: 20px; left: 20px; background: #25d366; color: white; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; z-index: 999; text-decoration: none; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); transition: var(--transition); 
             border-radius: 50% !important;
         }
         .wa-float:hover { transform: scale(1.1); }
 
         /* Rodapé */
         footer {
-            background: #111113; color: #ffffff; padding: 60px 5% 30px; border-top: 4px solid var(--accent); margin-top: 50px; border-top-left-radius: 24px; border-top-right-radius: 24px;
+            background: #111113; color: #ffffff; padding: 40px 5% 25px; border-top: 4px solid var(--accent); margin-top: 40px; border-top-left-radius: 20px; border-top-right-radius: 20px;
         }
         .footer-container { max-width: 1200px; margin: 0 auto; }
-        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
-        @media(max-width: 768px) { .footer-grid { grid-template-columns: 1fr; gap: 30px; } }
-        .footer-bottom { border-top: 1px solid #222; padding-top: 25px; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: #a1a1aa; }
-        @media(max-width: 768px) { .footer-bottom { flex-direction: column; gap: 15px; text-align: center; } }
+        .footer-grid { display: grid; grid-template-columns: 1fr; gap: 25px; margin-bottom: 30px; }
+        @media(min-width: 768px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; margin-bottom: 40px; } }
+        .footer-bottom { border-top: 1px solid #222; padding-top: 20px; display: flex; flex-direction: column; gap: 12px; text-align: center; font-size: 0.75rem; color: #a1a1aa; }
+        @media(min-width: 768px) { .footer-bottom { flex-direction: row; justify-content: space-between; text-align: left; } }
 
         /* Toast de Notificação */
         .toast-notification {
-            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: #000000; color: #ffffff; border: 1px solid var(--accent); padding: 12px 24px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; display: flex; align-items: center; gap: 10px; z-index: 10000; opacity: 0; visibility: hidden; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%) translateY(100px); background: #000000; color: #ffffff; border: 1px solid var(--accent); padding: 10px 20px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; display: flex; align-items: center; gap: 8px; z-index: 10000; opacity: 0; visibility: hidden; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); width: 90%; max-width: 350px; justify-content: center; text-align: center;
         }
         .toast-notification.show { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; }
     </style>
@@ -303,7 +321,7 @@
 <header>
     <div class="header-left">
         <i class="fas fa-bars icon-btn" onclick="toggleSidebar('filterSide')"></i>
-        <img src="logo2.png" alt="Área 037" style="height:45px; cursor:pointer;" onclick="closeAllPages()">
+        <img src="logo2.png" alt="Área 037" style="height:38px; cursor:pointer;" onclick="closeAllPages()">
     </div>
 
     <ul class="nav-links">
@@ -367,7 +385,7 @@
 
 <!-- SEÇÃO DE CATEGORIAS -->
 <div class="categories-section">
-    <h2 class="model-title" style="margin-bottom: 15px;">Categorias</h2>
+    <h2 class="model-title" style="margin-bottom: 12px;">Categorias</h2>
     <div class="categories-grid">
         <div class="category-card" onclick="filterByKeyword('TN')">
             <img src="tn.png" alt="TN">
@@ -398,7 +416,7 @@
 <!-- PÁGINA DO PRODUTO (INDIVIDUAL) -->
 <div id="productPage">
     <div class="product-page-container">
-        <button onclick="closeProductPage()" style="background:var(--bg-card); border:1px solid var(--border-color); color:var(--text-main); cursor:pointer; font-weight:800; display:inline-flex; align-items:center; gap:8px; text-transform:uppercase; font-size:0.8rem; padding: 10px 18px; border-radius:10px; margin-bottom:20px; transition: var(--transition);">
+        <button onclick="closeProductPage()" style="background:var(--bg-card); border:1px solid var(--border-color); color:var(--text-main); cursor:pointer; font-weight:800; display:inline-flex; align-items:center; gap:8px; text-transform:uppercase; font-size:0.75rem; padding: 8px 14px; border-radius:8px; margin-bottom:15px; transition: var(--transition);">
             <i class="fas fa-arrow-left"></i> Voltar para a loja
         </button>
         
@@ -414,8 +432,8 @@
                 <h2 id="modalName"></h2>
                 <h3 id="modalPrice"></h3>
                 
-                <p style="margin-bottom:12px; font-weight:700; font-size:0.75rem; color:var(--text-muted); text-transform: uppercase;">Selecione o Tamanho:</p>
-                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:15px;" id="sizes">
+                <p style="margin-bottom:10px; font-weight:700; font-size:0.72rem; color:var(--text-muted); text-transform: uppercase;">Selecione o Tamanho:</p>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px;" id="sizes">
                     <div class="size-btn" onclick="selectSize(this)">38</div>
                     <div class="size-btn" onclick="selectSize(this)">39</div>
                     <div class="size-btn" onclick="selectSize(this)">40</div>
@@ -426,7 +444,7 @@
 
                 <button class="btn-buy-modal" id="btnAddToCart" onclick="confirmCart()">Adicionar ao Carrinho</button>
                 
-                <button onclick="copyProductLink(selectedProduct.id)" style="width:100%; padding:12px; margin-top:10px; background:transparent; border:1px solid var(--border-color); font-weight:800; cursor:pointer; text-transform:uppercase; display:flex; align-items:center; justify-content:center; gap:8px; color:var(--text-main); border-radius:10px;">
+                <button onclick="copyProductLink(selectedProduct.id)" style="width:100%; padding:12px; margin-top:10px; background:transparent; border:1px solid var(--border-color); font-weight:800; cursor:pointer; text-transform:uppercase; display:flex; align-items:center; justify-content:center; gap:8px; color:var(--text-main); border-radius:10px; font-size:0.8rem;">
                     <i class="fas fa-share-alt"></i> Copiar Link do Produto
                 </button>
 
@@ -454,8 +472,8 @@
             </div>
         </div>
 
-        <div style="margin-top: 50px; margin-bottom: 50px;">
-            <h2 class="model-title" style="margin-bottom: 20px;">Quem Viu, Viu Também</h2>
+        <div style="margin-top: 40px; margin-bottom: 40px;">
+            <h2 class="model-title" style="margin-bottom: 15px;">Quem Viu, Viu Também</h2>
             <div class="grid" id="relatedProductsGrid"></div>
         </div>
     </div>
@@ -468,11 +486,11 @@
 <div id="filterSide" class="sidebar">
     <div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-            <h2 style="font-weight:900; font-size:1.2rem; letter-spacing: 1px;">MARCAS E MODELOS</h2>
+            <h2 style="font-weight:900; font-size:1.1rem; letter-spacing: 1px;">MARCAS E MODELOS</h2>
             <i class="fas fa-times icon-btn" onclick="toggleSidebar('filterSide')"></i>
         </div>
         <div style="display: flex; flex-direction: column; gap: 5px;" id="sidebarBrandModelList">
-            <p onclick="filterByModel('ALL'); closeAllSidebars();" style="cursor:pointer; font-weight:800; font-size:0.9rem; color:var(--accent); padding: 8px 0; border-bottom: 1px solid var(--border-color);">TODOS OS PRODUTOS</p>
+            <p onclick="filterByModel('ALL'); closeAllSidebars();" style="cursor:pointer; font-weight:800; font-size:0.85rem; color:var(--accent); padding: 8px 0; border-bottom: 1px solid var(--border-color);">TODOS OS PRODUTOS</p>
         </div>
     </div>
 </div>
@@ -480,15 +498,15 @@
 <!-- CARRINHO -->
 <div id="cartSide" class="sidebar">
     <div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
-            <h2 style="font-weight:900; font-size:1.2rem; letter-spacing: 1px;">SEU CARRINHO</h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <h2 style="font-weight:900; font-size:1.1rem; letter-spacing: 1px;">SEU CARRINHO</h2>
             <i class="fas fa-times icon-btn" onclick="toggleSidebar('cartSide')"></i>
         </div>
-        <div id="cartItems" style="margin-top:25px; max-height: 60vh; overflow-y: auto;"></div>
+        <div id="cartItems" style="margin-top:15px; max-height: 55vh; overflow-y: auto;"></div>
     </div>
-    <div style="border-top:1px solid var(--border-color); padding-top:20px; margin-top:20px">
-        <p style="display:flex; justify-content:space-between; font-weight: 700; font-size:1rem; margin-bottom:15px;">TOTAL: <span id="cartTotal" style="font-weight: 900;">R$ 0,00</span></p>
-        <button style="width:100%; padding:15px; background:var(--accent); color:#000; border:none; font-weight:900; cursor:pointer; text-transform:uppercase; border-radius:12px;" onclick="sendToWhatsApp()">FINALIZAR PEDIDO</button>
+    <div style="border-top:1px solid var(--border-color); padding-top:15px; margin-top:15px">
+        <p style="display:flex; justify-content:space-between; font-weight: 700; font-size:0.9rem; margin-bottom:12px;">TOTAL: <span id="cartTotal" style="font-weight: 900;">R$ 0,00</span></p>
+        <button style="width:100%; padding:14px; background:var(--accent); color:#000; border:none; font-weight:900; cursor:pointer; text-transform:uppercase; border-radius:10px; font-size:0.85rem;" onclick="sendToWhatsApp()">FINALIZAR PEDIDO</button>
     </div>
 </div>
 
@@ -500,22 +518,22 @@
     <div class="footer-container">
         <div class="footer-grid">
             <div>
-                <img src="logo2.png" alt="Logo" style="height: 45px; filter: brightness(0) invert(1); margin-bottom: 15px;">
-                <p style="font-size: 0.85rem; color: #a1a1aa; line-height: 1.6;">Vivendo streetwear todos os dias. Desde 2022 trazendo exclusividade e qualidade para você.</p>
+                <img src="logo2.png" alt="Logo" style="height: 38px; filter: brightness(0) invert(1); margin-bottom: 12px;">
+                <p style="font-size: 0.8rem; color: #a1a1aa; line-height: 1.5;">Vivendo streetwear todos os dias. Desde 2022 trazendo exclusividade e qualidade para você.</p>
             </div>
             <div>
-                <h4 style="font-size: 0.9rem; text-transform: uppercase; margin-bottom: 15px; color:#fff;">Atendimento</h4>
-                <p style="font-size: 0.82rem; color: #a1a1aa; margin-bottom: 8px;"><i class="fab fa-whatsapp" style="color:var(--accent);"></i> (37) 99874-4383</p>
-                <p style="font-size: 0.82rem; color: #a1a1aa;"><i class="fas fa-envelope" style="color:var(--accent);"></i> contato@area037.com</p>
+                <h4 style="font-size: 0.85rem; text-transform: uppercase; margin-bottom: 12px; color:#fff;">Atendimento</h4>
+                <p style="font-size: 0.78rem; color: #a1a1aa; margin-bottom: 6px;"><i class="fab fa-whatsapp" style="color:var(--accent);"></i> (37) 99874-4383</p>
+                <p style="font-size: 0.78rem; color: #a1a1aa;"><i class="fas fa-envelope" style="color:var(--accent);"></i> contato@area037.com</p>
             </div>
             <div>
-                <h4 style="font-size: 0.9rem; text-transform: uppercase; margin-bottom: 15px; color:#fff;">Redes Sociais</h4>
-                <p style="font-size: 0.82rem; color: #a1a1aa;"><i class="fab fa-instagram" style="color:var(--accent);"></i> @area.037</p>
+                <h4 style="font-size: 0.85rem; text-transform: uppercase; margin-bottom: 12px; color:#fff;">Redes Sociais</h4>
+                <p style="font-size: 0.78rem; color: #a1a1aa;"><i class="fab fa-instagram" style="color:var(--accent);"></i> @area.037</p>
             </div>
         </div>
         <div class="footer-bottom">
             <p>&copy; 2026 Área 037 Streetwear. Todos os direitos reservados.</p>
-            <div style="display: flex; gap: 15px; font-size: 1.3rem; color: #a1a1aa;">
+            <div style="display: flex; gap: 15px; font-size: 1.2rem; color: #a1a1aa; justify-content: center;">
                 <i class="fab fa-cc-visa"></i>
                 <i class="fab fa-cc-mastercard"></i>
                 <i class="fas fa-pix"></i>
@@ -586,7 +604,6 @@
         return String(p.tag).toLowerCase().trim() === 'esgotado';
     }
 
-    // Constrói dinamicamente o menu lateral com todas as marcas cadastradas e seus modelos via setinha
     function buildDynamicSidebar() {
         const sbList = document.getElementById('sidebarBrandModelList');
         if(!sbList) return;
@@ -598,7 +615,7 @@
             if(p.name) brandMap[brand].add(p.name.toUpperCase());
         });
 
-        let html = `<p onclick="filterByModel('ALL'); closeAllSidebars();" style="cursor:pointer; font-weight:800; font-size:0.9rem; color:var(--accent); padding: 10px 0; border-bottom: 1px solid var(--border-color);">TODOS OS PRODUTOS</p>`;
+        let html = `<p onclick="filterByModel('ALL'); closeAllSidebars();" style="cursor:pointer; font-weight:800; font-size:0.85rem; color:var(--accent); padding: 8px 0; border-bottom: 1px solid var(--border-color);">TODOS OS PRODUTOS</p>`;
 
         for(let brand in brandMap) {
             let models = Array.from(brandMap[brand]);
@@ -652,7 +669,7 @@
                 bannerHTML = `
                 <div class="section-banner-container">
                     <div class="section-banner-card" onclick="filterByModel('${cat.key}')">
-                        <img src="${cat.banner}" alt="${cat.label} Banner">
+                        <img src="${cat.banner}" alt="${cat.label} Banner" loading="lazy">
                     </div>
                 </div>`;
             }
@@ -662,7 +679,7 @@
             <div class="model-section-container">
                 <div class="model-header-flex">
                     <h2 class="model-title">${cat.label}</h2>
-                    <span class="see-all-link" onclick="filterByModel('${cat.key}')">Ver mais modelos <i class="fas fa-arrow-right"></i></span>
+                    <span class="see-all-link" onclick="filterByModel('${cat.key}')">Ver mais <i class="fas fa-arrow-right"></i></span>
                 </div>
                 <div class="model-carousel-wrapper">
                     <div class="model-carousel-track">
@@ -672,13 +689,13 @@
                                     ${getTagHTML(p.tag)}
                                     <img src="${p.img}" alt="${p.name}" loading="lazy">
                                 </div>
-                                <div style="padding:14px; flex-grow:1; display:flex; flex-direction:column; justify-content:space-between;">
+                                <div style="padding:10px; flex-grow:1; display:flex; flex-direction:column; justify-content:space-between;">
                                     <div>
-                                        <p style="font-weight:700; font-size:0.78rem; height:32px; overflow:hidden; text-transform:uppercase; color:var(--text-main);">${p.name}</p>
-                                        <p style="font-weight:900; font-size:1rem; margin:6px 0 12px; color:var(--text-main)">R$ ${Number(p.price).toLocaleString('pt-br', {minimumFractionDigits:2})}</p>
+                                        <p style="font-weight:700; font-size:0.7rem; height:28px; overflow:hidden; text-transform:uppercase; color:var(--text-main);">${p.name}</p>
+                                        <p style="font-weight:900; font-size:0.85rem; margin:4px 0 8px; color:var(--text-main)">R$ ${Number(p.price).toLocaleString('pt-br', {minimumFractionDigits:2})}</p>
                                     </div>
                                     <button class="btn-card-action" onclick="event.stopPropagation(); openProductPage('${p.id}')">
-                                        <i class="fas fa-eye"></i> Ver Detalhes
+                                        <i class="fas fa-eye"></i> Detalhes
                                     </button>
                                 </div>
                             </div>
@@ -704,13 +721,13 @@
                                     ${getTagHTML(p.tag)}
                                     <img src="${p.img}" alt="${p.name}" loading="lazy">
                                 </div>
-                                <div style="padding:14px; flex-grow:1; display:flex; flex-direction:column; justify-content:space-between;">
+                                <div style="padding:10px; flex-grow:1; display:flex; flex-direction:column; justify-content:space-between;">
                                     <div>
-                                        <p style="font-weight:700; font-size:0.78rem; height:32px; overflow:hidden; text-transform:uppercase; color:var(--text-main);">${p.name}</p>
-                                        <p style="font-weight:900; font-size:1rem; margin:6px 0 12px; color:var(--text-main)">R$ ${Number(p.price).toLocaleString('pt-br', {minimumFractionDigits:2})}</p>
+                                        <p style="font-weight:700; font-size:0.7rem; height:28px; overflow:hidden; text-transform:uppercase; color:var(--text-main);">${p.name}</p>
+                                        <p style="font-weight:900; font-size:0.85rem; margin:4px 0 8px; color:var(--text-main)">R$ ${Number(p.price).toLocaleString('pt-br', {minimumFractionDigits:2})}</p>
                                     </div>
                                     <button class="btn-card-action" onclick="event.stopPropagation(); openProductPage('${p.id}')">
-                                        <i class="fas fa-eye"></i> Ver Detalhes
+                                        <i class="fas fa-eye"></i> Detalhes
                                     </button>
                                 </div>
                             </div>
@@ -738,7 +755,7 @@
     function filterByNovidades() {
         document.getElementById('productPage').style.display = 'none';
         const filtered = allProducts.filter(p => p.tag && String(p.tag).toLowerCase().includes('novidade'));
-        renderGridView(filtered, "Lançamentos (Novidades)");
+        renderGridView(filtered, "Lançamentos");
     }
 
     function filterByMaisVendidos() {
@@ -752,9 +769,9 @@
         if(!container) return;
 
         container.innerHTML = `
-        <div style="max-width:1200px; margin: 30px auto 15px; padding: 0 4%; display:flex; justify-content:space-between; align-items:center;">
+        <div style="max-width:1200px; margin: 25px auto 12px; padding: 0 4%; display:flex; justify-content:space-between; align-items:center;">
             <h2 class="model-title">${title}</h2>
-            <span class="see-all-link" onclick="reloadHome()"><i class="fas fa-arrow-left"></i> Voltar à página inicial</span>
+            <span class="see-all-link" onclick="reloadHome()"><i class="fas fa-arrow-left"></i> Voltar</span>
         </div>
         <div class="grid">
             ${filteredList.length > 0 ? filteredList.map(p => `
@@ -763,19 +780,19 @@
                         ${getTagHTML(p.tag)}
                         <img src="${p.img}" alt="${p.name}" loading="lazy">
                     </div>
-                    <div style="padding:14px; flex-grow:1; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div style="padding:12px; flex-grow:1; display:flex; flex-direction:column; justify-content:space-between;">
                         <div>
-                            <p style="font-weight:700; font-size:0.78rem; height:32px; overflow:hidden; text-transform:uppercase; color:var(--text-main);">${p.name}</p>
-                            <p style="font-weight:900; font-size:1rem; margin:6px 0 12px; color:var(--text-main)">R$ ${Number(p.price).toLocaleString('pt-br', {minimumFractionDigits:2})}</p>
+                            <p style="font-weight:700; font-size:0.75rem; height:32px; overflow:hidden; text-transform:uppercase; color:var(--text-main);">${p.name}</p>
+                            <p style="font-weight:900; font-size:0.95rem; margin:6px 0 10px; color:var(--text-main)">R$ ${Number(p.price).toLocaleString('pt-br', {minimumFractionDigits:2})}</p>
                         </div>
                         <button class="btn-card-action" onclick="event.stopPropagation(); openProductPage('${p.id}')">
-                            <i class="fas fa-eye"></i> Ver Detalhes
+                            <i class="fas fa-eye"></i> Detalhes
                         </button>
                     </div>
                 </div>
             `).join('') : '<p style="grid-column: 1/-1; text-align:center; padding: 40px; color:#666; font-weight:700;">Nenhum produto encontrado nesta categoria.</p>'}
         </div>`;
-        window.scrollTo({ top: 400, behavior: 'smooth' });
+        window.scrollTo({ top: 350, behavior: 'smooth' });
     }
 
     function filterByModel(term) {
@@ -795,7 +812,7 @@
             const uppercaseTerm = term.toUpperCase();
             filtered = allProducts.filter(p => (p.name && p.name.toUpperCase().includes(uppercaseTerm)) || (p.brand && p.brand.toUpperCase().includes(uppercaseTerm)));
         }
-        renderGridView(filtered, "Filtro: " + term);
+        renderGridView(filtered, term);
         closeAllSidebars();
     }
 
@@ -889,13 +906,13 @@
         document.getElementById('cartCount').innerText = cart.length;
         const div = document.getElementById('cartItems');
         div.innerHTML = cart.map((item, i) => `
-            <div style="display:flex; gap:12px; margin-bottom:15px; background:var(--bg-site); padding:12px; border: 1px solid var(--border-color); border-radius:12px;">
-                <img src="${item.img}" style="width:55px; height:55px; object-fit:cover; border-radius:8px;">
-                <div style="flex:1">
-                    <p style="font-size:0.75rem; font-weight:700; text-transform:uppercase;">${item.name}</p>
-                    <p style="font-size:0.65rem; margin-top:2px; font-weight:700; opacity:0.6;">TAM: ${item.size}</p>
-                    <p style="font-weight:900; font-size:0.85rem; margin-top:4px;">R$ ${item.price}</p>
-                    <span style="font-size:0.7rem; color:#e53935; cursor:pointer; font-weight:700;" onclick="removeFromCart(${i})"><i class="fas fa-trash"></i> Remover</span>
+            <div style="display:flex; gap:10px; margin-bottom:12px; background:var(--bg-site); padding:10px; border: 1px solid var(--border-color); border-radius:10px; align-items:center;">
+                <img src="${item.img}" style="width:50px; height:50px; object-fit:cover; border-radius:6px; flex-shrink:0;">
+                <div style="flex:1; min-width:0;">
+                    <p style="font-size:0.7rem; font-weight:700; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${item.name}</p>
+                    <p style="font-size:0.62rem; margin-top:2px; font-weight:700; opacity:0.6;">TAM: ${item.size}</p>
+                    <p style="font-weight:900; font-size:0.8rem; margin-top:2px;">R$ ${item.price}</p>
+                    <span style="font-size:0.65rem; color:#e53935; cursor:pointer; font-weight:700;" onclick="removeFromCart(${i})"><i class="fas fa-trash"></i> Remover</span>
                 </div>
             </div>`).join('');
         const total = cart.reduce((s, i) => s + Number(i.price), 0);
@@ -922,13 +939,13 @@
                     ${getTagHTML(p.tag)}
                     <img src="${p.img}" alt="${p.name}" loading="lazy">
                 </div>
-                <div style="padding:14px; flex-grow:1; display:flex; flex-direction:column; justify-content:space-between;">
+                <div style="padding:12px; flex-grow:1; display:flex; flex-direction:column; justify-content:space-between;">
                     <div>
-                        <p style="font-weight:700; font-size:0.78rem; height:32px; overflow:hidden; text-transform:uppercase;">${p.name}</p>
-                        <p style="font-weight:900; font-size:1rem; margin:6px 0 12px;">R$ ${Number(p.price).toLocaleString('pt-br', {minimumFractionDigits:2})}</p>
+                        <p style="font-weight:700; font-size:0.75rem; height:32px; overflow:hidden; text-transform:uppercase;">${p.name}</p>
+                        <p style="font-weight:900; font-size:0.95rem; margin:6px 0 10px;">R$ ${Number(p.price).toLocaleString('pt-br', {minimumFractionDigits:2})}</p>
                     </div>
                     <button class="btn-card-action" onclick="event.stopPropagation(); openProductPage('${p.id}')">
-                        <i class="fas fa-eye"></i> Ver Detalhes
+                        <i class="fas fa-eye"></i> Detalhes
                     </button>
                 </div>
             </div>`).join('');
@@ -948,7 +965,7 @@
             return;
         }
         const filtered = allProducts.filter(p => p.name.toUpperCase().includes(term) || (p.brand && p.brand.toUpperCase().includes(term)));
-        renderGridView(filtered, `Resultados para: "${term}"`);
+        renderGridView(filtered, `Busca: "${term}"`);
     }
 
     let toastTimeout;
