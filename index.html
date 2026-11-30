@@ -63,15 +63,18 @@
 
         .header-left, .header-right { display: flex; align-items: center; gap: 14px; }
 
-        /* Links do Header visíveis em todas as telas */
-        .nav-links { display: flex; gap: 18px; list-style: none; }
+        /* Links do Header (Mobile: apenas Início, Tênis, Novidades) */
+        .nav-links { display: flex; gap: 14px; list-style: none; }
         .nav-links a {
-            color: var(--text-main); text-decoration: none; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; transition: var(--transition); cursor: pointer; white-space: nowrap;
+            color: var(--text-main); text-decoration: none; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; transition: var(--transition); cursor: pointer; white-space: nowrap;
         }
         .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+        .desktop-only-nav { display: none; } /* Oculta Mais Vendidos no mobile */
+        
         @media(min-width: 992px) { 
             .nav-links { gap: 25px; }
             .nav-links a { font-size: 0.85rem; }
+            .desktop-only-nav { display: inline; }
         }
 
         .header-search {
@@ -128,25 +131,28 @@
         .feature-item h5 { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: #111; line-height: 1.2; }
         .feature-item p { font-size: 0.62rem; color: var(--text-muted); margin-top: 2px; }
 
-        /* Categorias Visuais em Carrossel no Mobile / Grid no Desktop */
+        /* Categorias sem Caixa e sem Fundo (Apenas Imagem + Texto Abaixo) */
         .categories-section { max-width: 1200px; margin: 30px auto 10px; padding: 0 4%; width: 100%; box-sizing: border-box; }
         .categories-track { 
-            display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; padding: 5px 2px 10px; scrollbar-width: none; width: 100%;
+            display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; padding: 10px 4px 15px; scrollbar-width: none; width: 100%; align-items: center;
         }
         .categories-track::-webkit-scrollbar { display: none; }
         @media(min-width: 768px) { 
-            .categories-track { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; overflow-x: visible; } 
+            .categories-track { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; overflow-x: visible; } 
         }
 
         .category-card {
-            position: relative; flex: 0 0 130px; height: 105px; background: #ffffff; border: 1px solid var(--border-color); overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); scroll-snap-align: start;
+            flex: 0 0 110px; cursor: pointer; display: flex; flex-direction: column; align-items: center; text-align: center; transition: var(--transition); scroll-snap-align: start; background: transparent; border: none; box-shadow: none;
         }
-        @media(min-width: 768px) { .category-card { flex: none; height: 110px; } }
-        .category-card img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); opacity: 0.9; }
-        .category-card:hover img { transform: scale(1.08); opacity: 1; }
-        .category-card:hover { border-color: var(--accent); }
+        @media(min-width: 768px) { .category-card { flex: none; } }
+        
+        .category-card img { 
+            width: 95px; height: 95px; object-fit: contain; transition: var(--transition); background: transparent; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.08));
+        }
+        .category-card:hover img { transform: scale(1.1); filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15)); }
+        
         .category-card span {
-            position: absolute; bottom: 6px; left: 8px; font-weight: 900; font-size: 0.75rem; text-transform: uppercase; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.9); letter-spacing: 0.5px; background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 6px;
+            margin-top: 8px; font-weight: 800; font-size: 0.72rem; text-transform: uppercase; color: var(--text-main); letter-spacing: 0.5px; background: transparent; padding: 0; border-radius: 0; text-shadow: none;
         }
 
         /* Títulos de Seção de Modelos */
@@ -334,7 +340,7 @@
     <span><i class="fas fa-shield-alt"></i> Compra 100% segura</span>
 </div>
 
-<!-- HEADER PRINCIPAL COM BOTÕES RESTABELECIDOS -->
+<!-- HEADER PRINCIPAL COM ITENS REDUZIDOS NO MOBILE -->
 <header>
     <div class="header-left">
         <i class="fas fa-bars icon-btn" onclick="toggleSidebar('filterSide')"></i>
@@ -344,8 +350,8 @@
     <ul class="nav-links">
         <li><a class="active" onclick="reloadHome()">Início</a></li>
         <li><a onclick="filterByTenis()">Tênis</a></li>
-        <li><a onclick="filterByNovidades()">Lançamentos</a></li>
-        <li><a onclick="filterByMaisVendidos()">Mais Vendidos</a></li>
+        <li><a onclick="filterByNovidades()">Novidades</a></li>
+        <li class="desktop-only-nav"><a onclick="filterByMaisVendidos()">Mais Vendidos</a></li>
     </ul>
 
     <div class="header-right">
@@ -364,7 +370,7 @@
 <!-- HERO BANNER DE PONTA A PONTA (BANNER037.JPG) -->
 <div class="hero-banner-container">
     <div class="hero-banner-box">
-        <img src="banner037.jpeg" alt="Área 037 Streetwear">
+        <img src="banner037.jpg" alt="Área 037 Streetwear">
     </div>
 </div>
 
@@ -400,7 +406,7 @@
     </div>
 </div>
 
-<!-- SEÇÃO DE CATEGORIAS (EM LINHA COM SCROLL NO MOBILE) -->
+<!-- SEÇÃO DE CATEGORIAS (SEM CAIXA, SEM FUNDO, APENAS IMAGENS E TEXTO) -->
 <div class="categories-section">
     <h2 class="model-title" style="margin-bottom: 12px;">Categorias</h2>
     <div class="categories-track">
@@ -772,7 +778,7 @@
     function filterByNovidades() {
         document.getElementById('productPage').style.display = 'none';
         const filtered = allProducts.filter(p => p.tag && String(p.tag).toLowerCase().includes('novidade'));
-        renderGridView(filtered, "Lançamentos");
+        renderGridView(filtered, "Novidades");
     }
 
     function filterByMaisVendidos() {
