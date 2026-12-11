@@ -63,13 +63,13 @@
 
         .header-left, .header-right { display: flex; align-items: center; gap: 14px; }
 
-        /* Links do Header (Mobile: apenas Início, Tênis, Novidades) */
-        .nav-links { display: flex; gap: 14px; list-style: none; }
+        /* Links do Header */
+        .nav-links { display: flex; gap: 12px; list-style: none; }
         .nav-links a {
-            color: var(--text-main); text-decoration: none; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; transition: var(--transition); cursor: pointer; white-space: nowrap;
+            color: var(--text-main); text-decoration: none; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; transition: var(--transition); cursor: pointer; white-space: nowrap;
         }
         .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-        .desktop-only-nav { display: none; } /* Oculta Mais Vendidos no mobile */
+        .desktop-only-nav { display: none; }
         
         @media(min-width: 992px) { 
             .nav-links { gap: 25px; }
@@ -131,7 +131,7 @@
         .feature-item h5 { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: #111; line-height: 1.2; }
         .feature-item p { font-size: 0.62rem; color: var(--text-muted); margin-top: 2px; }
 
-        /* Categorias sem Caixa e sem Fundo (Apenas Imagem + Texto Abaixo) */
+        /* Categorias sem Caixa e sem Fundo */
         .categories-section { max-width: 1200px; margin: 30px auto 10px; padding: 0 4%; width: 100%; box-sizing: border-box; }
         .categories-track { 
             display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; padding: 10px 4px 15px; scrollbar-width: none; width: 100%; align-items: center;
@@ -340,7 +340,7 @@
     <span><i class="fas fa-shield-alt"></i> Compra 100% segura</span>
 </div>
 
-<!-- HEADER PRINCIPAL COM ITENS REDUZIDOS NO MOBILE -->
+<!-- HEADER PRINCIPAL -->
 <header>
     <div class="header-left">
         <i class="fas fa-bars icon-btn" onclick="toggleSidebar('filterSide')"></i>
@@ -350,6 +350,7 @@
     <ul class="nav-links">
         <li><a class="active" onclick="reloadHome()">Início</a></li>
         <li><a onclick="filterByTenis()">Tênis</a></li>
+        <li><a onclick="filterByRoupas()">Roupas</a></li>
         <li><a onclick="filterByNovidades()">Novidades</a></li>
         <li class="desktop-only-nav"><a onclick="filterByMaisVendidos()">Mais Vendidos</a></li>
     </ul>
@@ -638,7 +639,10 @@
             if(p.name) brandMap[brand].add(p.name.toUpperCase());
         });
 
-        let html = `<p onclick="filterByModel('ALL'); closeAllSidebars();" style="cursor:pointer; font-weight:800; font-size:0.85rem; color:var(--accent); padding: 8px 0; border-bottom: 1px solid var(--border-color);">TODOS OS PRODUTOS</p>`;
+        let html = `
+            <p onclick="filterByModel('ALL'); closeAllSidebars();" style="cursor:pointer; font-weight:800; font-size:0.85rem; color:var(--accent); padding: 8px 0; border-bottom: 1px solid var(--border-color);">TODOS OS PRODUTOS</p>
+            <p onclick="filterByRoupas(); closeAllSidebars();" style="cursor:pointer; font-weight:800; font-size:0.85rem; color:var(--text-main); padding: 8px 0; border-bottom: 1px solid var(--border-color);">ROUPAS / VESTUÁRIO</p>
+        `;
 
         for(let brand in brandMap) {
             let models = Array.from(brandMap[brand]);
@@ -672,7 +676,10 @@
             return;
         }
 
-        const cleanList = list.map(p => ({
+        const roupasList = list.filter(p => p.category === 'roupas');
+        const tenisList = list.filter(p => p.category !== 'roupas');
+
+        const cleanList = tenisList.map(p => ({
             ...p,
             nameUpper: p.name ? p.name.toUpperCase() : '',
             brandUpper: p.brand ? p.brand.toUpperCase() : ''
@@ -760,6 +767,38 @@
             </div>`;
         }
 
+        // SEÇÃO DE ROUPAS LIGADA AO PAINEL ADM
+        if(roupasList.length > 0) {
+            htmlContent += `
+            <div class="model-section-container" id="secaoRoupas">
+                <div class="model-header-flex">
+                    <h2 class="model-title">Roupas</h2>
+                    <span class="see-all-link" onclick="filterByRoupas()">Ver mais <i class="fas fa-arrow-right"></i></span>
+                </div>
+                <div class="model-carousel-wrapper">
+                    <div class="model-carousel-track">
+                        ${roupasList.map(p => `
+                            <div class="model-slide-item" onclick="openProductPage('${p.id}')">
+                                <div class="p-card-img-box">
+                                    ${getTagHTML(p.tag)}
+                                    <img src="${p.img}" alt="${p.name}" loading="lazy">
+                                </div>
+                                <div style="padding:10px; flex-grow:1; display:flex; flex-direction:column; justify-content:space-between;">
+                                    <div>
+                                        <p style="font-weight:700; font-size:0.7rem; height:28px; overflow:hidden; text-transform:uppercase; color:var(--text-main);">${p.name}</p>
+                                        <p style="font-weight:900; font-size:0.85rem; margin:4px 0 8px; color:var(--text-main)">R$ ${Number(p.price).toLocaleString('pt-br', {minimumFractionDigits:2})}</p>
+                                    </div>
+                                    <button class="btn-card-action" onclick="event.stopPropagation(); openProductPage('${p.id}')">
+                                        <i class="fas fa-eye"></i> Detalhes
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>`;
+        }
+
         container.innerHTML = htmlContent;
     }
 
@@ -771,8 +810,15 @@
 
     function filterByTenis() {
         document.getElementById('productPage').style.display = 'none';
-        organizeByModels(allProducts);
+        const filtered = allProducts.filter(p => p.category !== 'roupas');
+        organizeByModels(filtered);
         window.scrollTo({ top: 400, behavior: 'smooth' });
+    }
+
+    function filterByRoupas() {
+        document.getElementById('productPage').style.display = 'none';
+        const filtered = allProducts.filter(p => p.category === 'roupas');
+        renderGridView(filtered, "Roupas");
     }
 
     function filterByNovidades() {
@@ -827,10 +873,10 @@
         } else if(term === 'OUTROS') {
             let assignedIds = new Set();
             modelCategories.forEach(cat => {
-                allProducts.filter(p => (p.name && p.name.toUpperCase().includes(cat.key)) || (p.brand && p.brand.toUpperCase().includes(cat.key)))
+                allProducts.filter(p => p.category !== 'roupas' && ((p.name && p.name.toUpperCase().includes(cat.key)) || (p.brand && p.brand.toUpperCase().includes(cat.key))))
                     .forEach(p => assignedIds.add(p.id));
             });
-            filtered = allProducts.filter(p => !assignedIds.has(p.id));
+            filtered = allProducts.filter(p => p.category !== 'roupas' && !assignedIds.has(p.id));
         } else {
             const uppercaseTerm = term.toUpperCase();
             filtered = allProducts.filter(p => (p.name && p.name.toUpperCase().includes(uppercaseTerm)) || (p.brand && p.brand.toUpperCase().includes(uppercaseTerm)));
@@ -873,7 +919,8 @@
         if (sizesContainer) {
             sizesContainer.innerHTML = '';
             selectedSize = null;
-            const tamanhosRaw = selectedProduct.tamanhos || "38, 39, 40, 41, 42, 43";
+            const defaultTamanhos = selectedProduct.category === 'roupas' ? "P, M, G, GG" : "38, 39, 40, 41, 42, 43";
+            const tamanhosRaw = selectedProduct.tamanhos || defaultTamanhos;
             tamanhosRaw.split(',').map(s => s.trim()).filter(s => s !== "").forEach(tamanho => {
                 const btn = document.createElement('div');
                 btn.className = 'size-btn';
